@@ -12,3 +12,13 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
+
+  @handle("search_button", "click")
+  def search_button_click(self, **event_args):
+    # Search for record
+    
+  @handle("add_update_button", "click")
+  def add_update_button_click(self, **event_args):
+    # Record exists, Update
+    # Record does not exist, Add
+    

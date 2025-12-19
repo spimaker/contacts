@@ -6,8 +6,7 @@ unique_ids:
     NameEmailPhone: '1766155854386928845400974.3921'
     NameEmailPhone.RowTemplate1: '1766155924380728748358987.553'
     X_ContactMaster: F54REJY4TKV3FLGIVXMKLKKEKPXK3WBE
-  modules:
-    BuildFullName: '1766156144096722881397429.9651'
+  modules: {}
   scripts: {}
   server_modules:
     ServerModule1: '1766111290866448436728743.1101'

@@ -20,5 +20,39 @@ components:
   name: last_name_box
   properties: {}
   type: TextBox
+- layout_properties: {grid_position: 'KHIPKK,UPKCZO'}
+  name: home_email_label
+  properties: {text: 'Home Email:'}
+  type: Label
+- layout_properties: {grid_position: 'PCCPYC,QUFRAU'}
+  name: home_email_box
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'HAOOYT,SCZECM'}
+  name: home_phone_label
+  properties: {text: 'Home Phone:'}
+  type: Label
+- layout_properties: {grid_position: 'WDOJQJ,EETWNL'}
+  name: home_phone_box
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'MGJUQD,PECTLS'}
+  name: label_1
+  properties: {text: 'Mobile:'}
+  type: Label
+- layout_properties: {grid_position: 'OSFETA,KUKAOO'}
+  name: mobile_box
+  properties: {}
+  type: TextBox
+- event_bindings: {}
+  layout_properties: {grid_position: 'KCMJNP,TZITCX'}
+  name: add_update_button
+  properties: {role: outlined-button, text: Add / Update}
+  type: Button
+- event_bindings: {}
+  layout_properties: {grid_position: 'KCMJNP,GYUJIS'}
+  name: search_button
+  properties: {role: outlined-button, text: Search}
+  type: Button
 container: {type: ColumnPanel}
 is_package: true
