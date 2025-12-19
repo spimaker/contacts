@@ -1,12 +1,130 @@
 allow_embedding: false
+db_schema:
+  contacts:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: full_name
+      type: string
+    - admin_ui: {order: 14.5, width: 200}
+      name: company
+      type: string
+    - admin_ui: {order: 0.75, width: 200}
+      name: info
+      type: string
+    - admin_ui: {order: 0.875, width: 200}
+      name: tags
+      type: string
+    - admin_ui: {order: 0.9375, width: 200}
+      name: type
+      type: string
+    - admin_ui: {order: 5, width: 200}
+      name: spouse
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      name: partner
+      type: string
+    - admin_ui: {order: 7, width: 200}
+      name: child_1
+      type: string
+    - admin_ui: {order: 8, width: 200}
+      name: child_2
+      type: string
+    - admin_ui: {order: 8.25, width: 200}
+      name: child_3
+      type: string
+    - admin_ui: {order: 10, width: 200}
+      name: home_address_1
+      type: string
+    - admin_ui: {order: 11, width: 200}
+      name: home_address_2
+      type: string
+    - admin_ui: {order: 12, width: 200}
+      name: home_city
+      type: string
+    - admin_ui: {order: 13, width: 200}
+      name: home_country
+      type: string
+    - admin_ui: {order: 12.75, width: 200}
+      name: home_postal_code
+      type: string
+    - admin_ui: {order: 12.5, width: 200}
+      name: home_state
+      type: string
+    - admin_ui: {order: 16, width: 200}
+      name: work_state
+      type: string
+    - admin_ui: {order: 17, width: 200}
+      name: work_postal_code
+      type: string
+    - admin_ui: {order: 18, width: 200}
+      name: work_country
+      type: string
+    - admin_ui: {order: 15.8125, width: 200}
+      name: work_city
+      type: string
+    - admin_ui: {order: 15.625, width: 200}
+      name: work_address_2
+      type: string
+    - admin_ui: {order: 15.25, width: 200}
+      name: work_address_1
+      type: string
+    - admin_ui: {order: -1, width: 200}
+      name: first_name
+      type: string
+    - admin_ui: {order: 8.484375, width: 200}
+      name: fax
+      type: string
+    - admin_ui: {order: 8.375, width: 200}
+      name: home_email
+      type: string
+    - admin_ui: {order: 8.4375, width: 200}
+      name: home_phone
+      type: string
+    - admin_ui: {order: -0.5, width: 200}
+      name: last_name
+      type: string
+    - admin_ui: {order: 8.46875, width: 200}
+      name: mobile
+      type: string
+    - admin_ui: {order: 0.5, width: 200}
+      name: summary
+      type: string
+    - admin_ui: {order: 8.4921875, width: 200}
+      name: work_email
+      type: string
+    - admin_ui: {order: 8.49609375, width: 200}
+      name: work_phone
+      type: string
+    - admin_ui: {order: 8.498046875, width: 200}
+      name: website
+      type: string
+    - admin_ui: {order: 32, width: 200}
+      name: person_id
+      type: number
+    - admin_ui: {order: 33, width: 200}
+      name: company_id
+      type: number
+    - admin_ui: {order: 34, width: 200}
+      name: sequence
+      type: number
+    - admin_ui: {order: 35, width: 200}
+      name: date_created
+      type: datetime
+    server: full
+    title: contacts
 dependencies: []
-name: M3 App 1
-package_name: M3_App_1
+name: Contacts
+package_name: Contacts
 renamed: true
 runtime_options:
   client_version: '3'
   legacy_features: {bootstrap3: true, class_names: true}
   server_spec: {base: python310-minimal}
   version: 3
-services: []
-startup_form: Form1
+services:
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/tables.yml
+startup: {module: ContactMaster, type: form}
+startup_form: null
