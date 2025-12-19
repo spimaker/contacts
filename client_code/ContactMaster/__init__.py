@@ -9,6 +9,17 @@ class ContactMaster(ContactMasterTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
 
-    # Call the server and show the result in a popup
-    result = anvil.server.call('get_data_from_csv')
+  
+
+  @handle("button_1", "click")
+  def button_1_click(self, **event_args):
+    # Change the button text so you know it's working
+    self.button_1.text = "Importing... Please wait"
+    self.button_1.enabled = False 
+
+    # Call the server function
+    result = anvil.server.call('run_one_time_import')
+
+    # Show the result and reset the button
     alert(result)
+    self.button_1.text = "Import Complete"

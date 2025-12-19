@@ -1,5 +1,10 @@
 components:
-- components: []
+- components:
+  - event_bindings: {}
+    layout_properties: {grid_position: 'NWMVHF,FSHTCY'}
+    name: button_1
+    properties: {text: One time Import}
+    type: Button
   layout_properties: {slot: default}
   name: content_panel
   properties: {col_widths: '{}'}

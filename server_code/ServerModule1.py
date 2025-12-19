@@ -1,40 +1,53 @@
-import pandas as pd
-import anvil.server
-from anvil.files import data_files
+import anvil.tables as tables
 from anvil.tables import app_tables
+import anvil.server
+from datetime import datetime
+import csv
+import io
+
+# This function handles the "empty string vs None" issue for Number columns
+def safe_int(value):
+  if value is None:
+    return None
+  s = str(value).strip()
+  # If the string is empty or not a number, return None (blank in Anvil)
+  if s == "" or not s.isdigit():
+    return None
+  return int(s)
 
 @anvil.server.callable
-def get_data_from_csv():
+def run_one_time_import():
   try:
-    # 1. On Hobby tier, this returns a string (the file path)
-    csv_path = data_files['all_people.csv']
+    all_files = app_tables.files.search()
+    if len(all_files) == 0:
+      return "Error: The 'Files' table is empty."
+    file_media = all_files[0]['file'] 
 
-    # 2. Pass the path directly to pandas
-    df = pd.read_csv(csv_path)
+    csv_text = file_media.get_bytes().decode("utf-8")
+    csv_file = io.StringIO(csv_text)
+    reader = csv.DictReader(csv_file)
 
-    # 3. Clean the data (Crucial: replace NaN with empty strings)
-    df = df.fillna('')
+    count = 0
+    for row in reader:
+      try:
+        # 1. Date Conversion
+        if row.get('date_created'):
+          row['date_created'] = datetime.strptime(row['date_created'], "%Y-%m-%d %H:%M:%S.%f")
 
-    # 4. Import into your table
-    # REPLACE 'contacts' with your actual table name
-    for record in df.to_dict(orient='records'):
-      app_tables.contacts.add_row(**record)
+          # 2. Safety Number Conversions
+          # These columns will now accept numbers OR be blank
+        row['person_id'] = safe_int(row.get('person_id'))
+        row['company_id'] = safe_int(row.get('company_id'))
+        row['sequence'] = safe_int(row.get('sequence'))
 
-    return f"Successfully imported {len(df)} rows."
+        # 3. Add the row to contacts
+        app_tables.contacts.add_row(**row)
+        count += 1
+
+      except Exception as row_error:
+        print(f"Skipping row {count} ({row.get('full_name')}): {row_error}")
+
+    return f"Success! {count} contacts have been imported."
 
   except Exception as e:
-    return f"Error during import: {str(e)}"
-
-    
-@anvil.server.callable
-def import_csv_to_table():
-  file_path = anvil.server.data_files['all_people.csv']
-  df = pd.read_csv(file_path)
-  df = df.fillna('') # Clean data for the database
-
-  for record in df.to_dict(orient='records'):
-    # This adds each row from your CSV into 'app_tables.contacts'
-    # Ensure the column names in your CSV match your Table column names exactly
-    app_tables.contacts.add_row(**record)
-
-  return "Import Complete"  
+    return f"Major Error: {str(e)}"
