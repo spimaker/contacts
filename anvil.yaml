@@ -146,5 +146,5 @@ services:
 - client_config: {}
   server_config: {file_table: files}
   source: /runtime/services/anvil/files.yml
-startup: {module: ContactMaster, type: form}
+startup: {module: X_ContactMaster, type: form}
 startup_form: null
