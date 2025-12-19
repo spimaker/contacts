@@ -49,34 +49,21 @@ components:
   name: search_button
   properties: {role: outlined-button, text: Search}
   type: Button
-- layout_properties: {grid_position: 'LCEEXT,PLDEKB'}
-  name: spacer_1
+- layout_properties: {grid_position: 'RSOJHC,GZOHFV'}
+  name: spacer_2
   properties: {height: 32}
   type: Spacer
-- layout_properties: {grid_position: 'XOMXMY,LHJIRH'}
-  name: first_name_display
+- components: []
+  layout_properties: {grid_position: 'YQYIAN,RZAATC'}
+  name: data_row_panel_1
   properties: {}
-  type: Label
-- layout_properties: {grid_position: 'XOMXMY,NRMQGS'}
-  name: last_name_display
-  properties: {}
-  type: Label
-- layout_properties: {grid_position: 'XOMXMY,IEOZMX'}
-  name: home_email_display
-  properties: {}
-  type: Label
-- layout_properties: {grid_position: 'XOMXMY,NLUSSQ'}
-  name: mobile_display
-  properties: {}
-  type: Label
-- event_bindings: {}
-  layout_properties: {grid_position: 'XOMXMY,AZKMBT'}
-  name: select
-  properties: {text: Select}
-  type: CheckBox
-- layout_properties: {grid_position: 'BCFTPD,ANLSVZ'}
+  type: DataRowPanel
+- data_bindings: []
+  layout_properties: {grid_position: 'LSRZSO,DQHJZZ'}
   name: repeating_panel_1
   properties: {item_template: NameEmailPhone.ItemTemplate1}
   type: RepeatingPanel
-container: {type: ColumnPanel}
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
 is_package: true

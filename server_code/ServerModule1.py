@@ -8,12 +8,8 @@ import io
 @anvil.server.callable
 def search_for_record():
   search_phrase = "first_name=Jim, last_name=rea"
-  records = app_tables.contacts.search(last_name="Rea")
+  return app_tables.contacts.search(last_name="Rea")
 
-  count = len(records)
-  print(f"records count is {count}")
-
-  return records
 
 @anvil.server.callable
 def add_record():

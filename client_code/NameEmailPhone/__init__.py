@@ -13,13 +13,21 @@ class NameEmailPhone(NameEmailPhoneTemplate):
 
     # Any code you write here will run before the form opens.
 
+    # Listen for the custom event coming from the rows
+    self.repeating_panel_1.set_event_handler('x-select-record', self.display_record)
+
+  def display_record(self, record, **event_args):
+    # This function runs whenever a checkbox is clicked
+    self.first_name_box.text = record['first_name']
+    self.last_name_box.text = record['last_name']
+    self.home_phone_box.text = record['home_phone']
+    self.mobile_box.text = record['mobile']
+    self.home_email_box.text = record['home_email']
+
   @handle("search_button", "click")
   def search_button_click(self, **event_args):
     # Search for record
-    records = anvil.server.call('search_for_record')
-    for record in records:
-      self.first_name_display.text = record['first_name']
-      print(record['first_name'])
+    self.repeating_panel_1.items = anvil.server.call('search_for_record')
       
 
   @handle("add_update_button", "click")
