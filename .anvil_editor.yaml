@@ -6,4 +6,5 @@ unique_ids:
     ContactMaster: F54REJY4TKV3FLGIVXMKLKKEKPXK3WBE
   modules: {}
   scripts: {}
-  server_modules: {}
+  server_modules:
+    ServerModule1: '1766111290866448436728743.1101'
