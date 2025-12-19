@@ -7,8 +7,8 @@ from anvil.tables import app_tables
 
 class ContactMaster(ContactMasterTemplate):
   def __init__(self, **properties):
-    # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    # Any code you write here will run before the form opens.
+    # Call the server and show the result in a popup
     result = anvil.server.call('get_data_from_csv')
+    alert(result)

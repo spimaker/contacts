@@ -1,20 +1,31 @@
 import pandas as pd
 import anvil.server
+from anvil.files import data_files
 from anvil.tables import app_tables
 
 @anvil.server.callable
 def get_data_from_csv():
-  # Ensure the Data Files service is used correctly
-  file_path = anvil.server.data_files['all_people.csv']
+  try:
+    # 1. On Hobby tier, this returns a string (the file path)
+    csv_path = data_files['all_people.csv']
 
-  # Read the CSV
-  df = pd.read_csv(file_path)
+    # 2. Pass the path directly to pandas
+    df = pd.read_csv(csv_path)
 
-  # Optional: Fill NaNs (DataTables don't like 'NaN' from Pandas)
-  df = df.fillna('') 
+    # 3. Clean the data (Crucial: replace NaN with empty strings)
+    df = df.fillna('')
 
-  return df.to_dict(orient="records")
+    # 4. Import into your table
+    # REPLACE 'contacts' with your actual table name
+    for record in df.to_dict(orient='records'):
+      app_tables.contacts.add_row(**record)
 
+    return f"Successfully imported {len(df)} rows."
+
+  except Exception as e:
+    return f"Error during import: {str(e)}"
+
+    
 @anvil.server.callable
 def import_csv_to_table():
   file_path = anvil.server.data_files['all_people.csv']
