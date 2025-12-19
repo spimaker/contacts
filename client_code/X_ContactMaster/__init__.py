@@ -20,6 +20,7 @@ class X_ContactMaster(X_ContactMasterTemplate):
     # Call the server function
     # result = anvil.server.call('run_one_time_import')
     result = anvil.server.call('build_full_name')
+    
 
     # Show the result and reset the button
     alert(result)

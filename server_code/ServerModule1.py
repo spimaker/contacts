@@ -6,6 +6,24 @@ import csv
 import io
 
 @anvil.server.callable
+def search_for_record():
+  search_phrase = "first_name=Jim, last_name=rea"
+  records = app_tables.contacts.search(last_name="Rea")
+
+  count = len(records)
+  print(f"records count is {count}")
+
+  return records
+
+@anvil.server.callable
+def add_record():
+    search = ""
+
+@anvil.server.callable
+def update_record():
+  search = ""
+
+@anvil.server.callable
 def build_full_name():
   records = app_tables.contacts.search(full_name_calc=None)
   count = len(records)
