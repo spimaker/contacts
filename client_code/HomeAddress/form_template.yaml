@@ -1,0 +1,23 @@
+components:
+- layout_properties: {grid_position: 'XGTCJP,HKCLYQ'}
+  name: full_name_box
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'RRWPFB,CHGKQJ'}
+  name: home_address_1_label
+  properties: {text: 'Home Address 1:'}
+  type: Label
+- layout_properties: {grid_position: 'OPOFXJ,IRGABA'}
+  name: home_address_1_box
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'RCMIMZ,ZVHIXO'}
+  name: home_address_2_Label
+  properties: {text: 'Home Address 2:'}
+  type: Label
+- layout_properties: {grid_position: 'IATLUM,MQYLXN'}
+  name: home_address_2_box
+  properties: {}
+  type: TextBox
+container: {type: ColumnPanel}
+is_package: true

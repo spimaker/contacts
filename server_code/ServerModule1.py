@@ -6,7 +6,7 @@ import csv
 import io
 
 @anvil.server.callable
-def search_for_record(first, last, home_phone, mobile, home_email):
+def search_for_record(first, last, home_phone, mobile, home_email, home_city):
   # 1. Create an empty dictionary for filters
   search_criteria = {}
 
@@ -21,6 +21,8 @@ def search_for_record(first, last, home_phone, mobile, home_email):
     search_criteria['mobile'] = mobile
   if home_email:
     search_criteria['home_email'] = home_email
+  if home_city:
+    search_criteria['home_city'] = home_city
 
     # 3. Use ** to unpack the dictionary into keyword arguments
     # This is equivalent to: .search(first_name="John", last_name="Doe")

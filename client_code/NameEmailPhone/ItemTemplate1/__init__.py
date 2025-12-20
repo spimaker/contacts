@@ -10,10 +10,12 @@ class ItemTemplate1(ItemTemplate1Template):
 
   @handle("select", "change")
   def select_change(self, **event_args):
-    # Only propagate if the checkbox is actually checked
     if self.select.checked:
-      # We 'raise' an event that the parent form will listen for
-      # We pass 'self.item' (the record) as an argument
-      self.parent.raise_event('x-select-record', record=self.item)
-
+      # Send the record data
+      self.parent.raise_event('x-select-record', 
+                              record=self.item,
+                              sender_checkbox=self.select)
+    else:
+      # Send 'None' to signal the box was unchecked
+      self.parent.raise_event('x-select-record', record=None)
 

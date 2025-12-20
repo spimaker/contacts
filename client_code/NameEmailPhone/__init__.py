@@ -15,18 +15,41 @@ class NameEmailPhone(NameEmailPhoneTemplate):
 
     # Listen for the custom event coming from the rows
     self.repeating_panel_1.set_event_handler('x-select-record', self.display_record)
+    self.current_checkbox = None
 
-  def display_record(self, record, **event_args):
-    # This function runs whenever a checkbox is clicked
-    self.first_name_box.text = record['first_name']
-    self.last_name_box.text = record['last_name']
-    self.home_phone_box.text = record['home_phone']
-    self.mobile_box.text = record['mobile']
-    self.home_email_box.text = record['home_email']
-    self.summary_box.visible = True
-    self.summary_label.visible = True
-    self.summary_box.text = record['summary']
-
+  def display_record(self, record, sender_checkbox, **event_args):
+    # This function runs whenever a checkbox is checked or unchecked
+    # 1. If there was a previous checkbox, uncheck it
+    if self.current_checkbox and self.current_checkbox != sender_checkbox:
+      self.current_checkbox.checked = False
+    
+    if sender_checkbox.checked:
+      self.current_checkbox = sender_checkbox
+      # Checkbox is checked - load data into parent
+      self.first_name_box.text = record['first_name']
+      self.last_name_box.text = record['last_name']
+      self.home_phone_box.text = record['home_phone']
+      self.mobile_box.text = record['mobile']
+      self.home_email_box.text = record['home_email']
+      self.home_city_box.text = record['home_city']
+      self.summary_box.text = record['summary']
+      
+      self.summary_box.visible = True
+      self.summary_label.visible = True
+    else:
+      self.current_checkbox = None
+      # If record IS None (unchecked), clear everything
+      self.first_name_box.text = ""
+      self.last_name_box.text = ""
+      self.home_phone_box.text = ""
+      self.mobile_box.text = ""
+      self.home_email_box.text = ""
+      self.home_city_box.text = ""
+      self.summary_box.text = ""
+    
+      self.summary_box.visible = False
+      self.summary_label.visible = False
+  
   @handle("search_button", "click")
   def search_button_click(self, **event_args):
     # Search for record
@@ -36,7 +59,8 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       self.last_name_box.text,
       self.home_phone_box.text,
       self.mobile_box.text,
-      self.home_email_box.text
+      self.home_email_box.text,
+      self.home_city_box.text
     )
       
 
@@ -61,6 +85,7 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.home_phone_box.text = ""
     self.mobile_box.text = ""
     self.home_email_box.text = ""
+    self.home_city_box.text = ""
     self.summary_box.text = ""
     self.summary_box.visible = False
     self.summary_label.visible = False
