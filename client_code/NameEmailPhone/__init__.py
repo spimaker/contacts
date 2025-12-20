@@ -50,3 +50,14 @@ class NameEmailPhone(NameEmailPhoneTemplate):
   def select_change(self, **event_args):
     """This method is called when this checkbox is checked or unchecked"""
     pass
+
+  @handle("clear_button", "click")
+  def clear_button_click(self, **event_args):
+    self.first_name_box.text = ""
+    self.last_name_box.text = ""
+    self.home_phone_box.text = ""
+    self.mobile_box.text = ""
+    self.home_email_box.text = ""
+    self.repeating_panel_1.items = ""
+
+    
