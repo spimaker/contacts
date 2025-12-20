@@ -101,6 +101,11 @@ components:
   name: clear_button
   properties: {role: outlined-button, text: Clear}
   type: Button
+- event_bindings: {}
+  layout_properties: {grid_position: 'QKCULC,WWDNTO'}
+  name: home_address_button
+  properties: {role: outlined-button, text: Home Address}
+  type: Button
 - layout_properties: {grid_position: 'RSOJHC,GZOHFV'}
   name: spacer_2
   properties: {height: 32}

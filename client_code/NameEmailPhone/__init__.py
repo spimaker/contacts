@@ -91,4 +91,8 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.summary_label.visible = False
     self.repeating_panel_1.items = ""
 
+  @handle("home_address_button", "click")
+  def home_address_button_click(self, **event_args):
+    # Open HomeAddress form
+    open_form('HomeAddress', record=self.item)
     

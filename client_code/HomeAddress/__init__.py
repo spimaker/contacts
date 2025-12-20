@@ -7,8 +7,13 @@ from anvil.tables import app_tables
 
 
 class HomeAddress(HomeAddressTemplate):
-  def __init__(self, **properties):
+  def __init__(self, record=None, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    # Any code you write here will run before the form opens.
+    if record:
+      # This will list all valid column names in the Output window
+      print(f"Record keys: {list(record.keys())}") 
+    
+      # Now try to set the text
+      self.full_name_box.text = record['full_name']
