@@ -93,3 +93,8 @@ def run_one_time_import():
 
   except Exception as e:
     return f"Major Error: {str(e)}"
+
+@anvil.server.callable
+def update_home_address(record, address_dict):
+  # Only the server has permission to write to the table
+  record.update(**address_dict)
