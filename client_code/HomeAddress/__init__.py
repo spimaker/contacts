@@ -10,10 +10,22 @@ class HomeAddress(HomeAddressTemplate):
   def __init__(self, record=None, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
+    self.record = record
 
+    """
     if record:
       # This will list all valid column names in the Output window
-      print(f"Record keys: {list(record.keys())}") 
+      print(f"Record keys: {list(dict(record).keys())}")
+    """
     
       # Now try to set the text
-      self.full_name_box.text = record['full_name']
+    if self.record is not None:
+      # Use direct bracket access
+      self.full_name_box.text        = self.record['full_name']
+      self.home_address_1_box.text   = self.record['home_address_1']
+      self.home_address_2_box.text   = self.record['home_address_2']
+      self.home_city_box.text        = self.record['home_city']
+      self.home_state_box.text       = self.record['home_state']
+      self.home_postal_code_box.text = self.record['home_postal_code']
+      self.home_country_box.text     = self.record['home_country']
+      self.home_phone_box.text     = self.record['home_phone']

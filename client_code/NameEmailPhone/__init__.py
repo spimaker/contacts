@@ -16,6 +16,7 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     # Listen for the custom event coming from the rows
     self.repeating_panel_1.set_event_handler('x-select-record', self.display_record)
     self.current_checkbox = None
+    self.current_selected_record = None
 
   def display_record(self, record, sender_checkbox, **event_args):
     # This function runs whenever a checkbox is checked or unchecked
@@ -25,6 +26,7 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     
     if sender_checkbox.checked:
       self.current_checkbox = sender_checkbox
+      self.current_selected_record = record
       # Checkbox is checked - load data into parent
       self.first_name_box.text = record['first_name']
       self.last_name_box.text = record['last_name']
@@ -38,6 +40,7 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       self.summary_label.visible = True
     else:
       self.current_checkbox = None
+      self.current_selected_record = None
       # If record IS None (unchecked), clear everything
       self.first_name_box.text = ""
       self.last_name_box.text = ""
@@ -93,6 +96,12 @@ class NameEmailPhone(NameEmailPhoneTemplate):
 
   @handle("home_address_button", "click")
   def home_address_button_click(self, **event_args):
+    # DEBUG: See what 'self.item' is before opening the form
+    print(f"Sending record: {self.item}")
     # Open HomeAddress form
-    open_form('HomeAddress', record=self.item)
-    
+    # Check if we have a record stored from the last checkbox click
+    if hasattr(self, 'current_selected_record') and self.current_selected_record:
+      open_form('HomeAddress', record=self.current_selected_record)
+    else:
+      # If no record is selected, warn the user
+      alert("Please select a record using the checkbox before clicking Home Address.")    

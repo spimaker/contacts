@@ -48,7 +48,7 @@ components:
     text: Home State
   type: Label
 - layout_properties: {grid_position: 'CVTSRD,LWFLNL'}
-  name: hoe_state_box
+  name: home_state_box
   properties:
     margin: [null, '15', null, '15']
   type: TextBox
