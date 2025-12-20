@@ -23,6 +23,9 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.home_phone_box.text = record['home_phone']
     self.mobile_box.text = record['mobile']
     self.home_email_box.text = record['home_email']
+    self.summary_box.visible = True
+    self.summary_label.visible = True
+    self.summary_box.text = record['summary']
 
   @handle("search_button", "click")
   def search_button_click(self, **event_args):
@@ -58,6 +61,9 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.home_phone_box.text = ""
     self.mobile_box.text = ""
     self.home_email_box.text = ""
+    self.summary_box.text = ""
+    self.summary_box.visible = False
+    self.summary_label.visible = False
     self.repeating_panel_1.items = ""
 
     

@@ -60,6 +60,20 @@ components:
   properties:
     margin: [null, '15', null, '15']
   type: TextBox
+- layout_properties: {grid_position: 'GYQVTA,TKQCTT'}
+  name: summary_label
+  properties:
+    spacing:
+      padding: [null, '15', null, '15']
+    text: 'Summary:'
+    visible: false
+  type: Label
+- layout_properties: {grid_position: 'SADAJP,DNOIFJ'}
+  name: summary_box
+  properties:
+    margin: [null, '15', null, '15']
+    visible: false
+  type: TextBox
 - event_bindings: {}
   layout_properties: {grid_position: ',CTAAEU'}
   name: add_update_button
