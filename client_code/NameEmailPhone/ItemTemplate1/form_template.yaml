@@ -1,32 +1,48 @@
 components:
 - data_bindings:
-  - {code: 'self.item[''first_name'']', property: text, writeback: false}
-  layout_properties: {grid_position: 'WWCBCT,NIXUPE'}
-  name: first_name_display
-  properties: {}
-  type: Label
-- data_bindings:
-  - {code: 'self.item[''last_name'']', property: text, writeback: false}
-  layout_properties: {grid_position: 'WWCBCT,DSEBFL'}
-  name: last_name_display
-  properties: {}
-  type: Label
-- data_bindings:
   - {code: 'self.item[''home_email'']', property: text, writeback: false}
-  layout_properties: {grid_position: 'WWCBCT,ZNIFPF'}
+  layout_properties: {grid_position: 'WWCBCT,NIXUPE'}
   name: home_email_display
-  properties: {}
+  properties:
+    spacing:
+      padding: [null, '5', null, '25']
   type: Label
 - data_bindings:
   - {code: 'self.item[''mobile'']', property: text, writeback: false}
-  layout_properties: {grid_position: 'WWCBCT,YHZLQY'}
+  layout_properties: {grid_position: 'WWCBCT,IPMIIZ'}
   name: mobile_display
-  properties: {}
+  properties:
+    border: black
+    spacing:
+      padding: [null, '25', null, '25']
   type: Label
 - event_bindings: {}
   layout_properties: {grid_position: 'WWCBCT,CWRNGX'}
   name: select
   properties: {text: Select}
   type: CheckBox
-container: {type: ColumnPanel}
+- components:
+  - data_bindings:
+    - {code: 'self.item[''first_name'']', property: text, writeback: false}
+    layout_properties: {}
+    name: first_name_display
+    properties:
+      spacing:
+        padding: [null, '25', null, '25']
+    type: Label
+  - data_bindings:
+    - {code: 'self.item[''last_name'']', property: text, writeback: false}
+    layout_properties: {column: 'null'}
+    name: last_name_display
+    properties:
+      spacing:
+        padding: [null, '25', null, '25']
+    type: Label
+  layout_properties: {grid_position: 'IFCSZO,YZARWO'}
+  name: data_row_panel_1
+  properties: {border: ''}
+  type: DataRowPanel
+container:
+  properties: {border: '"1px solid black"'}
+  type: ColumnPanel
 is_package: true

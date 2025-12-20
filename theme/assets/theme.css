@@ -1046,3 +1046,12 @@ div.plot-container.plotly svg.main-svg {
 .anvil-spinner {
     --anvil-spinner-bg: %color:Surface Variant%;
 }
+
+.anvil-role-my-row-border {
+  border: 2px solid black !important;
+  border-radius: 4px;
+  margin-bottom: 10px !important;
+  padding: 10px;
+  display: block !important;
+  min-height: 20px;
+}

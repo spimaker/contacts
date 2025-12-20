@@ -331,3 +331,5 @@ roles:
   name: outlined-error
 - components: [TextBox, TextArea, DatePicker, DropDown]
   name: input-error
+- components: [DataRowPanel1, ColumnPanel1]
+  name: my-role-border
