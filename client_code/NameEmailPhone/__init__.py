@@ -27,7 +27,14 @@ class NameEmailPhone(NameEmailPhoneTemplate):
   @handle("search_button", "click")
   def search_button_click(self, **event_args):
     # Search for record
-    self.repeating_panel_1.items = anvil.server.call('search_for_record')
+    self.repeating_panel_1.items = anvil.server.call(
+      'search_for_record',
+      self.first_name_box.text,
+      self.last_name_box.text,
+      self.home_phone_box.text,
+      self.mobile_box.text,
+      self.home_email_box.text
+    )
       
 
   @handle("add_update_button", "click")

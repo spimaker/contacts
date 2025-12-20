@@ -6,9 +6,25 @@ import csv
 import io
 
 @anvil.server.callable
-def search_for_record():
-  search_phrase = "first_name=Jim, last_name=rea"
-  return app_tables.contacts.search(last_name="Rea")
+def search_for_record(first, last, home_phone, mobile, home_email):
+  # 1. Create an empty dictionary for filters
+  search_criteria = {}
+
+  # 2. Only add items if they are not None (and not empty strings)
+  if first:
+    search_criteria['first_name'] = first  # Replace 'first_name' with your actual column name
+  if last:
+    search_criteria['last_name'] = last    # Replace 'last_name' with your actual column name
+  if home_phone:
+    search_criteria['home_phone'] = home_phone
+  if mobile:
+    search_criteria['mobile'] = mobile
+  if home_email:
+    search_criteria['home_email'] = home_email
+
+    # 3. Use ** to unpack the dictionary into keyword arguments
+    # This is equivalent to: .search(first_name="John", last_name="Doe")
+  return app_tables.contacts.search(**search_criteria)
 
 
 @anvil.server.callable
