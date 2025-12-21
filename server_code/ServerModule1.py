@@ -1,18 +1,22 @@
-"""
+
 import anvil.tables as tables
 from anvil.tables import app_tables
 import anvil.server
 
 @anvil.server.callable
-def search_for_record(criteria_dict):
+def search_for_record(criteria_dict=None, **kwargs):
   import anvil.tables.query as q
+
+  # If Anvil passes individual arguments (old way), kwargs will catch them.
+  # If it passes our new dictionary, criteria_dict will catch it.
+  data = criteria_dict if criteria_dict else kwargs
+
   search_criteria = {}
-  for k, v in criteria_dict.items():
-    if v and v.strip() != "":
-      # Uses 'ilike' for case-insensitive partial matching
+  for k, v in data.items():
+    if v and str(v).strip() != "":
       search_criteria[k] = q.ilike(f"%{v}%")
 
-  return app_tables.contacts.search(**search_criteria)
+  return list(app_tables.contacts.search(**search_criteria))
 
 @anvil.server.callable
 def add_record(data_dict):
@@ -26,4 +30,4 @@ def update_record(record, data_dict):
     record.update(**data_dict)
     return True
   return False
-  """
+  

@@ -59,7 +59,7 @@ components:
         margin: [null, null, '1', null]
         padding: [null, null, '1', null]
     type: Label
-  - event_bindings: {}
+  - event_bindings: {change: select_checkbox_change}
     layout_properties: {grid_position: 'ALGLVI,HQYOQB GJXGKS,ELSLDP'}
     name: select
     properties:

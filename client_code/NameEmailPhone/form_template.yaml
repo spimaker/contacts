@@ -218,7 +218,7 @@ components:
   name: label_17
   properties: {}
   type: Label
-- event_bindings: {}
+- event_bindings: {click: home_address_button_click}
   layout_properties: {grid_position: 'QKCULC,WWDNTO'}
   name: home_address_button
   properties: {role: outlined-button, text: Home Address}

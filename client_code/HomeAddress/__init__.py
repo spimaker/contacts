@@ -25,4 +25,5 @@ class HomeAddress(HomeAddressTemplate):
       anvil.server.call('update_record', self.record, changes)
       Notification("Address Updated").show()
 
-    open_form('NameEmailPhone')
+    # Pass the record back to the main form
+    open_form('NameEmailPhone', record=self.record)

@@ -1,3 +1,4 @@
+"""
 import anvil.tables as tables
 from anvil.tables import app_tables
 import anvil.server
@@ -115,3 +116,4 @@ def update_home_address(record, address_data):
     record.update(**address_data)
     return True
   return False
+"""

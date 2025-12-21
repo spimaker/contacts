@@ -11,13 +11,24 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     self.handler = FieldHandler()
+    self.current_selected_record = record # Store the record passed back
     self.current_checkbox = None
-    self.current_selected_record = None
+    
+    self.repeating_panel_1.set_event_handler('x-select-record', self.display_record)
+    
+    # If we returned from a sub-form with a record, populate the fields
+    if self.current_selected_record:
+      # Use the handler to fill the text boxes
+      self.handler.load_fields(self, self.current_selected_record, 'main_search')
+      # Make sure the summary section is visible
+      self.summary_box.text = self.current_selected_record['summary']
+      self.summary_box.visible = self.summary_label.visible = True
 
     # Listen for the custom event from the RepeatingPanel rows
     self.repeating_panel_1.set_event_handler('x-select-record', self.display_record)
 
   def display_record(self, record, sender_checkbox, **event_args):
+    print(f"DEBUG: Main form received signal for {record['last_name']}")
     # Uncheck previous selection
     if self.current_checkbox and self.current_checkbox != sender_checkbox:
       self.current_checkbox.checked = False
@@ -46,6 +57,8 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     # --- DEBUG PRINT ---
     print(f"DEBUG: Search sent: {search_data}")
     print(f"DEBUG: Search returned: {len(results)} records")
+    # Print this to be 100% sure what is being sent
+    print(f"DEBUG: Data being sent to server: {search_data}")
     # -------------------
     
     self.repeating_panel_1.items = results
