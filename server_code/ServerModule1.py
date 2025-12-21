@@ -4,7 +4,9 @@ import anvil.server
 from datetime import datetime
 import csv
 import io
-
+#
+# search for record
+#
 @anvil.server.callable
 def search_for_record(first, last, home_phone, mobile, home_email, home_city):
   # 1. Create an empty dictionary for filters
@@ -28,15 +30,21 @@ def search_for_record(first, last, home_phone, mobile, home_email, home_city):
     # This is equivalent to: .search(first_name="John", last_name="Doe")
   return app_tables.contacts.search(**search_criteria)
 
-
+#
+# add record
+#
 @anvil.server.callable
 def add_record():
     search = ""
-
+#
+# update record
+#
 @anvil.server.callable
 def update_record():
   search = ""
-
+#
+# build full name (do not use)
+#
 @anvil.server.callable
 def build_full_name():
   records = app_tables.contacts.search(full_name_calc=None)
@@ -46,7 +54,9 @@ def build_full_name():
     record['full_name_calc'] = record['first_name'] + " " + record['last_name'] 
     print(f"Built {record['full_name_calc']} from {record['first_name']} and {record['last_name'] }")
   
-
+#
+# safe int
+#
 # This function handles the "empty string vs None" issue for Number columns
 def safe_int(value):
   if value is None:
@@ -56,7 +66,9 @@ def safe_int(value):
   if s == "" or not s.isdigit():
     return None
   return int(s)
-
+#
+# run one time import
+#
 @anvil.server.callable
 def run_one_time_import():
   try:
@@ -93,7 +105,9 @@ def run_one_time_import():
 
   except Exception as e:
     return f"Major Error: {str(e)}"
-
+#
+# update home address
+#
 @anvil.server.callable
 def update_home_address(record, address_data):
   # 'record' is the row object, 'address_data' is a dictionary of new values
