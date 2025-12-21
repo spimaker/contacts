@@ -5,9 +5,12 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 
+#
+# Class NameEmailPhone
+#
 
 class NameEmailPhone(NameEmailPhoneTemplate):
-  def __init__(self, **properties):
+  def __init__(self, record=None, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
@@ -18,6 +21,10 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.current_checkbox = None
     self.current_selected_record = None
 
+  #  
+  # display_record
+  #
+  
   def display_record(self, record, sender_checkbox, **event_args):
     # This function runs whenever a checkbox is checked or unchecked
     # 1. If there was a previous checkbox, uncheck it
@@ -52,7 +59,10 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     
       self.summary_box.visible = False
       self.summary_label.visible = False
-  
+
+  #  
+  # search_button_click
+  #
   @handle("search_button", "click")
   def search_button_click(self, **event_args):
     # Search for record
@@ -65,7 +75,9 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       self.home_email_box.text,
       self.home_city_box.text
     )
-      
+  #  
+  # add_update_button_click
+  #      
 
   @handle("add_update_button", "click")
   def add_update_button_click(self, **event_args):
@@ -76,10 +88,18 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     # Record exists, Update
     result = anvil.server.call('update_record')
 
+  #  
+  # select_change
+  #
+  
   @handle("select", "change")
   def select_change(self, **event_args):
     """This method is called when this checkbox is checked or unchecked"""
     pass
+
+  #  
+  # clear_button_click
+  #    
 
   @handle("clear_button", "click")
   def clear_button_click(self, **event_args):
@@ -94,6 +114,10 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.summary_label.visible = False
     self.repeating_panel_1.items = ""
 
+  #  
+  # home_address_button_click
+  #
+  
   @handle("home_address_button", "click")
   def home_address_button_click(self, **event_args):
     # DEBUG: See what 'self.item' is before opening the form

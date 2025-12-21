@@ -95,6 +95,9 @@ def run_one_time_import():
     return f"Major Error: {str(e)}"
 
 @anvil.server.callable
-def update_home_address(record, address_dict):
-  # Only the server has permission to write to the table
-  record.update(**address_dict)
+def update_home_address(record, address_data):
+  # 'record' is the row object, 'address_data' is a dictionary of new values
+  if record is not None:
+    record.update(**address_data)
+    return True
+  return False

@@ -21,8 +21,8 @@ components:
   name: label_2
   properties: {}
   type: Label
-- data_bindings:
-  - {code: home_address_1, property: tag, writeback: false}
+- data_bindings: []
+  event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'OPOFXJ,IRGABA'}
   name: home_address_1_box
   properties:
@@ -43,8 +43,8 @@ components:
   name: label_4
   properties: {}
   type: Label
-- data_bindings:
-  - {code: home_address_2_box, property: tag, writeback: false}
+- data_bindings: []
+  event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'IATLUM,MQYLXN'}
   name: home_address_2_box
   properties:
@@ -65,8 +65,8 @@ components:
   name: label_6
   properties: {}
   type: Label
-- data_bindings:
-  - {code: home_city, property: tag, writeback: false}
+- data_bindings: []
+  event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'BKQDLG,OSQVTL'}
   name: home_city_box
   properties:
@@ -87,8 +87,8 @@ components:
   name: label_8
   properties: {}
   type: Label
-- data_bindings:
-  - {code: home_state, property: tag, writeback: false}
+- data_bindings: []
+  event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'CVTSRD,LWFLNL'}
   name: home_state_box
   properties:
@@ -109,8 +109,8 @@ components:
   name: label_10
   properties: {}
   type: Label
-- data_bindings:
-  - {code: home_postal_code, property: tag, writeback: false}
+- data_bindings: []
+  event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'PDUPCC,HTSVSS'}
   name: home_postal_code_box
   properties:
@@ -132,8 +132,8 @@ components:
   name: label_12
   properties: {}
   type: Label
-- data_bindings:
-  - {code: home_country, property: tag, writeback: false}
+- data_bindings: []
+  event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'IYHPZB,KWCLFD'}
   name: home_country_box
   properties:
@@ -155,8 +155,8 @@ components:
   name: label_14
   properties: {}
   type: Label
-- data_bindings:
-  - {code: home_phone, property: tag, writeback: false}
+- data_bindings: []
+  event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'ECAYZU,VKISIX'}
   name: home_phone_box
   properties:
@@ -168,7 +168,7 @@ components:
   type: Label
 - layout_properties: {grid_position: 'OUMRTJ,WLWBUE'}
   name: save_button
-  properties: {role: outlined-button, text: Save & Return}
+  properties: {enabled: true, role: outlined-button, text: Save & Return, visible: false}
   type: Button
 - layout_properties: {grid_position: 'OUMRTJ,NSQETV'}
   name: label_17
