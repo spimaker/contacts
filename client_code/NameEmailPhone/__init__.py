@@ -4,128 +4,77 @@ import anvil.server
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
-
-#
-# Class NameEmailPhone
-#
+from ..FormUtils import FieldHandler, FIELD_CONFIG
 
 class NameEmailPhone(NameEmailPhoneTemplate):
-  def __init__(self, record=None, **properties):
+  def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-
-    # Any code you write here will run before the form opens.
-
-    # Listen for the custom event coming from the rows
-    self.repeating_panel_1.set_event_handler('x-select-record', self.display_record)
+    self.handler = FieldHandler()
     self.current_checkbox = None
     self.current_selected_record = None
 
-  #  
-  # display_record
-  #
-  
+    # Listen for the custom event from the RepeatingPanel rows
+    self.repeating_panel_1.set_event_handler('x-select-record', self.display_record)
+
   def display_record(self, record, sender_checkbox, **event_args):
-    # This function runs whenever a checkbox is checked or unchecked
-    # 1. If there was a previous checkbox, uncheck it
+    # Uncheck previous selection
     if self.current_checkbox and self.current_checkbox != sender_checkbox:
       self.current_checkbox.checked = False
-    
+
     if sender_checkbox.checked:
       self.current_checkbox = sender_checkbox
       self.current_selected_record = record
-      # Checkbox is checked - load data into parent
-      self.first_name_box.text = record['first_name']
-      self.last_name_box.text = record['last_name']
-      self.home_phone_box.text = record['home_phone']
-      self.mobile_box.text = record['mobile']
-      self.home_email_box.text = record['home_email']
-      self.home_city_box.text = record['home_city']
+      # Use handler to fill fields from the 'main_search' list
+      self.handler.load_fields(self, self.current_selected_record, 'main_search')
       self.summary_box.text = record['summary']
-      
-      self.summary_box.visible = True
-      self.summary_label.visible = True
+      self.summary_box.visible = self.summary_label.visible = True
     else:
       self.current_checkbox = None
       self.current_selected_record = None
-      # If record IS None (unchecked), clear everything
-      self.first_name_box.text = ""
-      self.last_name_box.text = ""
-      self.home_phone_box.text = ""
-      self.mobile_box.text = ""
-      self.home_email_box.text = ""
-      self.home_city_box.text = ""
+      self.handler.load_fields(self, None, 'main_search')
       self.summary_box.text = ""
-    
-      self.summary_box.visible = False
-      self.summary_label.visible = False
+      self.summary_box.visible = self.summary_label.visible = False
 
-  #  
-  # search_button_click
-  #
-  @handle("search_button", "click")
   def search_button_click(self, **event_args):
-    # Search for record
-    self.repeating_panel_1.items = anvil.server.call(
-      'search_for_record',
-      self.first_name_box.text,
-      self.last_name_box.text,
-      self.home_phone_box.text,
-      self.mobile_box.text,
-      self.home_email_box.text,
-      self.home_city_box.text
-    )
-  #  
-  # add_update_button_click
-  #      
+    fields = FIELD_CONFIG['main_search']
+    search_data = {f: getattr(self, f"{f}_box").text for f in fields}
+  
+    # This sends the list of database rows to the RepeatingPanel
+    results = anvil.server.call('search_for_record', search_data)
 
-  @handle("add_update_button", "click")
+    # --- DEBUG PRINT ---
+    print(f"DEBUG: Search sent: {search_data}")
+    print(f"DEBUG: Search returned: {len(results)} records")
+    # -------------------
+    
+    self.repeating_panel_1.items = results
+
   def add_update_button_click(self, **event_args):
+    fields = FIELD_CONFIG['main_search']
+    data = {f: getattr(self, f"{f}_box").text for f in fields}
 
-    # Record does not exist, Add
-    result = anvil.server.call('add_record')
+    if self.current_selected_record:
+      anvil.server.call('update_record', self.current_selected_record, data)
+      Notification("Record Updated").show()
+    else:
+      anvil.server.call('add_record', data)
+      Notification("Record Added").show()
 
-    # Record exists, Update
-    result = anvil.server.call('update_record')
-
-  #  
-  # select_change
-  #
-  
-  @handle("select", "change")
-  def select_change(self, **event_args):
-    """This method is called when this checkbox is checked or unchecked"""
-    pass
-
-  #  
-  # clear_button_click
-  #    
-
-  @handle("clear_button", "click")
   def clear_button_click(self, **event_args):
-    self.first_name_box.text = ""
-    self.last_name_box.text = ""
-    self.home_phone_box.text = ""
-    self.mobile_box.text = ""
-    self.home_email_box.text = ""
-    self.home_city_box.text = ""
+    self.handler.load_fields(self, None, 'main_search')
     self.summary_box.text = ""
-    self.summary_box.visible = False
-    self.summary_label.visible = False
-    self.repeating_panel_1.items = ""
+    self.summary_box.visible = self.summary_label.visible = False
+    self.repeating_panel_1.items = None
 
-  #  
-  # home_address_button_click
-  #
-  
-  @handle("home_address_button", "click")
   def home_address_button_click(self, **event_args):
-    # DEBUG: See what 'self.item' is before opening the form
-    print(f"Sending record: {self.item}")
-    # Open HomeAddress form
-    # Check if we have a record stored from the last checkbox click
-    if hasattr(self, 'current_selected_record') and self.current_selected_record:
+    if self.current_selected_record:
       open_form('HomeAddress', record=self.current_selected_record)
     else:
-      # If no record is selected, warn the user
-      alert("Please select a record using the checkbox before clicking Home Address.")    
+      alert("Please select a record first.")
+
+  def family_button_click(self, **event_args):
+    if self.current_selected_record:
+      open_form('Family', record=self.current_selected_record)
+    else:
+      alert("Please select a contact first.")

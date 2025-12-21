@@ -1,0 +1,246 @@
+components:
+- data_bindings: []
+  layout_properties: {grid_position: 'GATLWY,PNIUZV'}
+  name: firat_name_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: [-0.6097045898437499, '15', '1', 15]
+    text: First Name
+  type: Label
+- layout_properties: {grid_position: 'GATLWY,CGPPPW'}
+  name: label_2
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'ZURYSR,ATKEYT'}
+  name: first_name_box
+  properties:
+    margin: ['1', '15', '1', '15']
+  type: TextBox
+- layout_properties: {grid_position: 'ZURYSR,YYPCJI'}
+  name: label_4
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, 2.91943359375, null]
+  type: Label
+- layout_properties: {grid_position: 'ECKYDI,NUBLJS'}
+  name: last_name_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
+    text: Last Name
+  type: Label
+- layout_properties: {grid_position: 'ECKYDI,GYXSJF'}
+  name: label_7
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'OWDFNR,PBLJWV'}
+  name: last_name_box
+  properties:
+    margin: ['1', '15', '1', '15']
+  type: TextBox
+- layout_properties: {grid_position: 'OWDFNR,EQKWZP'}
+  name: label_1
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'ENWRDT,NNVQVJ'}
+  name: home_phone_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
+    text: 'Home Phone:'
+  type: Label
+- layout_properties: {grid_position: 'ENWRDT,CBCQPV'}
+  name: label_8
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'JNPAUV,ZYSZGL'}
+  name: home_phone_box
+  properties:
+    margin: ['1', '15', '1', '15']
+  type: TextBox
+- layout_properties: {grid_position: 'JNPAUV,FBWBGS'}
+  name: label_3
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'FVPDAW,WAUIUQ'}
+  name: mobile_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
+    text: 'Mobile:'
+  type: Label
+- layout_properties: {grid_position: 'FVPDAW,RCVVQA'}
+  name: label_9
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'DYRCDD,FKEAIX'}
+  name: mobile_box
+  properties:
+    margin: ['1', '15', '1', '15']
+  type: TextBox
+- layout_properties: {grid_position: 'DYRCDD,BWIZCD'}
+  name: label_5
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'BALXLS,FUIYHF'}
+  name: home_email_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
+    text: 'Home Email:'
+  type: Label
+- layout_properties: {grid_position: 'BALXLS,RRLKGY'}
+  name: label_10
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: [null, null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'FHDWTU,HCSFKB'}
+  name: home_email_box
+  properties:
+    margin: ['1', '15', '1', '15']
+  type: TextBox
+- layout_properties: {grid_position: 'FHDWTU,JENVED'}
+  name: label_6
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'CZTXRN,KXJCIH'}
+  name: home_city_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
+    text: 'Home City:'
+  type: Label
+- layout_properties: {grid_position: 'CZTXRN,UMVMLX'}
+  name: label_11
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'HTFVQG,FTWPIN'}
+  name: home_city_box
+  properties:
+    margin: [null, '15', '1', '15']
+  type: TextBox
+- layout_properties: {grid_position: 'HTFVQG,CORTUL'}
+  name: label_12
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'GYQVTA,TKQCTT'}
+  name: summary_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
+    text: 'Summary:'
+    visible: false
+  type: Label
+- layout_properties: {grid_position: 'GYQVTA,USNHQJ'}
+  name: label_13
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: [null, null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'SADAJP,DNOIFJ'}
+  name: summary_box
+  properties:
+    margin: ['1', '15', '1', '15']
+    visible: false
+  type: TextBox
+- layout_properties: {grid_position: 'SADAJP,JBTJIT'}
+  name: label_14
+  properties:
+    spacing:
+      margin: [null, null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- event_bindings: {}
+  layout_properties: {grid_position: ',CTAAEU'}
+  name: add_update_button
+  properties: {role: outlined-button, text: Add / Update}
+  type: Button
+- event_bindings: {}
+  layout_properties: {grid_position: ',UWCKYJ'}
+  name: search_button
+  properties: {role: outlined-button, text: Search}
+  type: Button
+- event_bindings: {}
+  layout_properties: {grid_position: ',XAGBFW'}
+  name: clear_button
+  properties: {role: outlined-button, text: Clear}
+  type: Button
+- layout_properties: {grid_position: ',QZPUEX'}
+  name: label_15
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: ',EHVBPK'}
+  name: label_16
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: ',RHISCJ'}
+  name: label_17
+  properties: {}
+  type: Label
+- event_bindings: {}
+  layout_properties: {grid_position: 'QKCULC,WWDNTO'}
+  name: home_address_button
+  properties: {role: outlined-button, text: Home Address}
+  type: Button
+- layout_properties: {grid_position: 'RSOJHC,GZOHFV'}
+  name: spacer_2
+  properties: {height: 32}
+  type: Spacer
+- components: []
+  data_bindings:
+  - {code: '', property: border, writeback: false}
+  layout_properties: {grid_position: 'YQYIAN,RZAATC'}
+  name: data_row_panel_1
+  properties:
+    margin: [null, '30', null, '15']
+  type: DataRowPanel
+- data_bindings: []
+  layout_properties: {grid_position: 'LSRZSO,DQHJZZ'}
+  name: repeating_panel_1
+  properties: {item_template: NameEmailPhone.ItemTemplate1}
+  type: RepeatingPanel
+container:
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
+is_package: true
