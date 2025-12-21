@@ -7,7 +7,7 @@ from anvil.tables import app_tables
 from ..FormUtils import FieldHandler, FIELD_CONFIG
 
 class NameEmailPhone(NameEmailPhoneTemplate):
-  def __init__(self, **properties):
+  def __init__(self, record=None, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     self.handler = FieldHandler()
