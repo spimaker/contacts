@@ -114,6 +114,21 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       alert("Please select a record first.")
 
   #
+  # family button click
+  #
+  def family_button_click(self, **event_args):
+    if self.current_selected_record:
+      # Capture exactly what is in the boxes right now
+      fields = FIELD_CONFIG['main_search']
+      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
+
+      open_form('Family', 
+                record=self.current_selected_record, 
+                search_queries=current_queries)
+    else:
+      alert("Please select a record first.")
+
+  #
   # clear button click
   #
   def clear_button_click(self, **event_args):
