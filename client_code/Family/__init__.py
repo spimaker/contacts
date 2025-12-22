@@ -19,8 +19,8 @@ class Family(FamilyTemplate):
       # We use the record data directly since it's not in the 'home_address' config
       self.full_name_box.text = self.record["full_name"]
 
-      # Load fields for home_address field group
-      self.handler.load_fields(self, self.record, "home_address")
+      # Load fields for family field group
+      self.handler.load_fields(self, self.record, "family")
 
   #
   # generic lost focus
