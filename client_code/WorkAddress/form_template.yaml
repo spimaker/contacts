@@ -1,7 +1,15 @@
 components:
 - layout_properties: {grid_position: 'XGTCJP,HKCLYQ OQNDDY,JZEFSD'}
   name: label_19
-  properties: {align: center, bold: true, font_size: 20, foreground: 'theme:Tertiary', text: Work Address}
+  properties:
+    align: center
+    bold: true
+    font_size: 20
+    foreground: theme:Tertiary
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
+    text: Work Address
   type: Label
 - layout_properties: {grid_position: 'XGTCJP,HKCLYQ TDOSVD,XPZTER'}
   name: full_name_box
@@ -10,172 +18,226 @@ components:
     enabled: false
     font_size: 18
     foreground: theme:Tertiary
-    margin: [null, '15', null, '15']
+    margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'XGTCJP,JNIWOO WUIESM,TMUAYP'}
   name: label_1
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - layout_properties: {grid_position: 'XGTCJP,JNIWOO LDSDWI,IDQQRM'}
   name: label_20
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
   layout_properties: {grid_position: 'RRWPFB,CHGKQJ'}
-  name: home_address_1_label
+  name: work_address_1_label
   properties:
     spacing:
-      padding: [null, '15', null, '15']
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
     text: 'Work Address 1:'
   type: Label
 - layout_properties: {grid_position: 'RRWPFB,QJCGRH'}
   name: label_2
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'OPOFXJ,IRGABA'}
   name: work_address_1_box
   properties:
-    margin: [null, '15', null, '15']
+    margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'OPOFXJ,YGQTPA'}
   name: label_3
-  properties: {}
-  type: Label
-- layout_properties: {grid_position: 'RCMIMZ,ZVHIXO'}
-  name: home_address_2_Label
   properties:
     spacing:
-      padding: [null, '15', null, '15']
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'RCMIMZ,ZVHIXO'}
+  name: work_address_2_Label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
     text: 'Work Address 2:'
   type: Label
 - layout_properties: {grid_position: 'RCMIMZ,MTWJRU'}
   name: label_4
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'IATLUM,MQYLXN'}
   name: work_address_2_box
   properties:
-    margin: [null, '15', null, '15']
+    margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'IATLUM,DWOZBN'}
   name: label_5
-  properties: {}
-  type: Label
-- layout_properties: {grid_position: 'VQZBHH,HELKAC'}
-  name: home_city_label
   properties:
     spacing:
-      padding: [null, '15', null, '15']
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'VQZBHH,HELKAC'}
+  name: work_city_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
     text: 'Work City:'
   type: Label
 - layout_properties: {grid_position: 'VQZBHH,BFXTQQ'}
   name: label_6
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'BKQDLG,OSQVTL'}
   name: work_city_box
   properties:
-    margin: [null, '15', null, '15']
+    margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'BKQDLG,OHPNDG'}
   name: label_7
-  properties: {}
-  type: Label
-- layout_properties: {grid_position: 'NJBAEG,AWRQDN'}
-  name: home_state_label
   properties:
     spacing:
-      padding: [null, '15', null, '15']
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'NJBAEG,AWRQDN'}
+  name: work_state_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
     text: Work State
   type: Label
 - layout_properties: {grid_position: 'NJBAEG,MLVVEY'}
   name: label_8
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'CVTSRD,LWFLNL'}
   name: work_state_box
   properties:
-    margin: [null, '15', null, '15']
+    margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'CVTSRD,BFFJMN'}
   name: label_9
-  properties: {}
-  type: Label
-- layout_properties: {grid_position: 'BZXJHI,GJXQAD'}
-  name: home_postal_code_label
   properties:
     spacing:
-      padding: [null, '15', null, '15']
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'BZXJHI,GJXQAD'}
+  name: work_postal_code_label
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
     text: Work Postal Code
   type: Label
 - layout_properties: {grid_position: 'BZXJHI,JNVFYC'}
   name: label_10
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'PDUPCC,HTSVSS'}
   name: work_postal_code_box
   properties:
-    margin: [null, '15', null, '15']
+    margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'PDUPCC,SPSTKU'}
   name: label_11
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - layout_properties: {grid_position: 'ZRTYHP,OIAMSF'}
   name: work_country_label
   properties:
     spacing:
-      margin: [null, '15', null, null]
-      padding: [null, null, null, '15']
+      margin: ['1', '15', '1', null]
+      padding: ['1', null, '1', '15']
     text: Work Country
   type: Label
 - layout_properties: {grid_position: 'ZRTYHP,LFGOEZ'}
   name: label_12
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'IYHPZB,KWCLFD'}
   name: work_country_box
   properties:
-    margin: [null, '15', null, '15']
+    margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'IYHPZB,FHUJBM'}
   name: label_13
-  properties: {}
-  type: Label
-- layout_properties: {grid_position: 'XTWXUC,NZJSEF'}
-  name: home_phone_label
   properties:
     spacing:
-      margin: [null, '15', null, null]
-      padding: [null, null, null, '15']
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
+  type: Label
+- layout_properties: {grid_position: 'XTWXUC,NZJSEF'}
+  name: workx_phone_label
+  properties:
+    spacing:
+      margin: ['1', '15', '1', null]
+      padding: ['1', null, '1', '15']
     text: Work Phone
   type: Label
 - layout_properties: {grid_position: 'XTWXUC,YRROAU'}
   name: label_14
-  properties: {}
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'ECAYZU,VKISIX'}
   name: workx_phone_box
   properties:
-    margin: [null, '15', null, '15']
+    margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'ECAYZU,KWUTGK'}
   name: label_15
-  properties: {align: left}
+  properties:
+    align: left
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: Label
 - event_bindings: {click: save_button_click}
   layout_properties: {grid_position: 'OUMRTJ,WLWBUE'}
