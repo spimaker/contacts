@@ -218,9 +218,9 @@ components:
   name: label_17
   properties: {}
   type: Label
-- event_bindings: {click: home_address_button_click}
+- event_bindings: {click: btn_home_address_click}
   layout_properties: {grid_position: 'QKCULC,WWDNTO'}
-  name: home_address_button
+  name: btn_home_address
   properties: {role: outlined-button, text: Home Address}
   type: Button
 - layout_properties: {grid_position: 'RSOJHC,GZOHFV'}
@@ -240,6 +240,10 @@ components:
   name: repeating_panel_1
   properties: {item_template: NameEmailPhone.ItemTemplate1}
   type: RepeatingPanel
+- layout_properties: {grid_position: 'LTKUGO,IQJQWN'}
+  name: subform_container
+  properties: {}
+  type: ColumnPanel
 container:
   properties: {col_widths: '{}'}
   type: ColumnPanel

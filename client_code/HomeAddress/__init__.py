@@ -45,9 +45,10 @@ class HomeAddress(HomeAddressTemplate):
   # cancel button click
   #
   def cancel_button_click(self, **event_args):
-    """Returns to the main form, passing the record back."""
-    open_form('NameEmailPhone', record=self.current_selected_record)
-
+    # This just removes the subform from the view. 
+    # The main form is still sitting underneath with all its search data!
+    self.remove_from_parent()
+  
   #
   # jump to another form
   #

@@ -5,6 +5,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from ..FormUtils import FieldHandler, FIELD_CONFIG
+from ..HomeAddress import HomeAddress
 import re
 
 class NameEmailPhone(NameEmailPhoneTemplate):
@@ -137,3 +138,11 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       open_form('Family', record=self.current_selected_record)
     else:
       alert("Please select a contact first.")
+#
+# btn home address click
+#
+  def btn_home_address_click(self, **event_args):
+    # Instead of open_form, we just inject the subform
+    self.subform_container.clear()
+    self.subform_container.add_component(HomeAddress(item=self.current_selected_record))
+    self.subform_container.visible = True

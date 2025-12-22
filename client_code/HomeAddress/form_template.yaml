@@ -8,8 +8,7 @@ components:
   name: label_1
   properties: {}
   type: Label
-- data_bindings:
-  - {code: 'self.item['''']', property: tag, writeback: false}
+- data_bindings: []
   layout_properties: {grid_position: 'RRWPFB,CHGKQJ'}
   name: home_address_1_label
   properties:
@@ -164,7 +163,7 @@ components:
   type: TextBox
 - layout_properties: {grid_position: 'ECAYZU,KWUTGK'}
   name: label_15
-  properties: {}
+  properties: {align: left}
   type: Label
 - event_bindings: {click: save_button_click}
   layout_properties: {grid_position: 'OUMRTJ,WLWBUE'}
