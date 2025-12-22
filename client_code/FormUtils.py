@@ -3,16 +3,16 @@ import re
 
 FIELD_CONFIG = {
   'home_address': ['home_address_1', 'home_address_2', 'home_city', 'home_state', 'home_postal_code', 'home_country', 'home_phone'],
-  'work_address': ['work_address_1', 'work_address_2', 'work_city', 'work_state', 'work_postal_code', 'work_country', 'work_phone'],
+  'work_address': ['work_address_1', 'work_address_2', 'work_city', 'work_state', 'work_postal_code', 'work_country', 'workx_phone'],
   'family': ['spouse', 'partner', 'child_1', 'child_2', 'child_3'],
-  'contact_info': ['home_email', 'home_phone', 'mobile', 'fax', 'work_email', 'work_phone'],
+  'contact_info': ['home_email', 'home_phone', 'mobile', 'fax', 'work_email', 'workx_phone'],
   'summary_data': ['summary', 'info', 'tags', 'type'],
   'main_search': ['first_name', 'last_name', 'home_phone', 'mobile', 'home_email', 'home_city']
 }
 
 class FieldHandler:
   def __init__(self):
-    self.phone_keywords = ['phone', 'mobile', 'fax', 'work']
+    self.phone_keywords = ['phone', 'mobile', 'fax', 'workx']
 
   #
   # format phone
@@ -84,3 +84,8 @@ class FieldHandler:
       form.save_button.visible = any_changes
     if hasattr(form, 'reset_button'):
       form.reset_button.visible = any_changes
+
+    # Update Cancel Button Color
+    if hasattr(form, 'cancel_button'):
+      # Set to red if dirty, back to black (default) if clean
+      form.cancel_button.foreground = "red" if any_changes else "black"

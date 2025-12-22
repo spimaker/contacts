@@ -94,7 +94,7 @@ db_schema:
       name: work_email
       type: string
     - admin_ui: {order: 8.49609375, width: 200}
-      name: work_phone
+      name: workx_phone
       type: string
     - admin_ui: {order: 8.498046875, width: 200}
       name: website

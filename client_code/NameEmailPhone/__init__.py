@@ -9,22 +9,28 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.init_components(**properties)
     self.handler = FieldHandler()
 
-    # 1. Capture incoming record and search state
+    # 1. Capture incoming record and the FULL search dictionary
     self.current_selected_record = properties.get('record')
-    passed_search = properties.get('search_term', "")
+    self.last_search_queries = properties.get('search_queries', {})
     self.current_checkbox = None
 
     self.repeating_panel_1.set_event_handler('x-select-record', self.display_record)
 
-    # 2. If returning from sub-form, restore UI
+    # 2. Re-hydrate UI if returning from a sub-form
     if self.current_selected_record:
       self.handler.load_fields(self, self.current_selected_record, 'main_search')
       self.summary_box.text = self.current_selected_record['summary']
       self.summary_box.visible = self.summary_label.visible = True
 
-      if passed_search:
-        # Logic to re-populate search list
-        results = anvil.server.call('search_for_record_by_term', passed_search)
+      # 3. If we have saved queries, restore the search boxes and the list
+      if self.last_search_queries:
+        for field, value in self.last_search_queries.items():
+          box = getattr(self, f"{field}_box")
+          # If it's a phone, the handler will format it during search_button_click logic
+          box.text = value 
+
+          # Re-run the actual search to populate the RepeatingPanel
+        results = anvil.server.call('search_for_record', self.last_search_queries)
         self.repeating_panel_1.items = results
 
   #
@@ -63,18 +69,47 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       alert("Please enter at least one search criteria.")
       return
 
+    self.last_search_queries = search_data # Save for navigation
     results = anvil.server.call('search_for_record', search_data)
     self.repeating_panel_1.items = results
+
+  #
+  # add update button click
+  #
+  def add_update_button_click(self, **event_args):
+    changes = self.handler.get_changed_data(self)
+    if self.current_selected_record and changes:
+      anvil.server.call('update_record', self.current_selected_record, changes)
+      Notification("Record Updated").show()
+      self.handler.sync_ui_state(self, self.current_selected_record)
 
   #
   # home address button click
   #
   def home_address_button_click(self, **event_args):
     if self.current_selected_record:
-      # Get the current main search term to pass it along
-      # (Adjust this if you want to pass the whole search_data dict instead)
-      current_term = getattr(self, "last_name_box").text 
-      open_form('HomeAddress', record=self.current_selected_record, search_term=current_term)
+      # Capture exactly what is in the boxes right now
+      fields = FIELD_CONFIG['main_search']
+      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
+
+      open_form('HomeAddress', 
+                record=self.current_selected_record, 
+                search_queries=current_queries)
+    else:
+      alert("Please select a record first.")
+
+  #
+  # work address button click
+  #
+  def work_address_button_click(self, **event_args):
+    if self.current_selected_record:
+      # Capture exactly what is in the boxes right now
+      fields = FIELD_CONFIG['main_search']
+      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
+
+      open_form('WorkAddress', 
+                record=self.current_selected_record, 
+                search_queries=current_queries)
     else:
       alert("Please select a record first.")
 
@@ -82,11 +117,15 @@ class NameEmailPhone(NameEmailPhoneTemplate):
   # clear button click
   #
   def clear_button_click(self, **event_args):
+    """Resets the search form and clears the results list."""
+    # Clear boxes via handler
     self.handler.load_fields(self, None, 'main_search')
+    # Reset internal trackers
     self.current_selected_record = None
     if self.current_checkbox:
       self.current_checkbox.checked = False
-      self.current_checkbox = None    
+      self.current_checkbox = None
+    # Hide UI elements
     self.summary_box.text = ""
     self.summary_box.visible = self.summary_label.visible = False
     self.repeating_panel_1.items = None

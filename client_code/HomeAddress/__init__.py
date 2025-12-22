@@ -5,23 +5,41 @@ from ..FormUtils import FieldHandler
 
 class HomeAddress(HomeAddressTemplate):
   def __init__(self, **properties):
-    # Capture state from properties
     self.record = properties.get('record')
-    self.search_term = properties.get('search_term', "")
+    self.search_queries = properties.get('search_queries', {})
     self.init_components(**properties)
     self.handler = FieldHandler()
 
     if self.record:
-      # If you have a full_name_box that isn't in the auto-config:
-      if hasattr(self, 'full_name_box'):
-        self.full_name_box.text = self.record['first_name'] + " " + self.record['last_name']
+      # Set the non-editable display field at the top
+      # We use the record data directly since it's not in the 'home_address' config
+      self.full_name_box.text = self.record['full_name']   
+
+      # Load fields for home_address field group
       self.handler.load_fields(self, self.record, 'home_address')
 
   #
   # generic lost focus
   #
   def generic_lost_focus(self, **event_args):
+    """Triggers the red-text highlighting when the user clicks out of a box."""
     self.handler.sync_ui_state(self, self.record)
+  
+  #
+  # cancel button click
+  #
+  def cancel_button_click(self, **event_args):
+    """Checks for unsaved changes before returning to the main form."""
+
+    # If the save button is visible, it means the form is 'dirty' (has red text)
+    if self.save_button.visible:
+      user_choice = confirm("You have unsaved changes. Are you sure you want to discard them?")
+      if not user_choice:
+        return # User clicked 'Cancel' on the popup, so stay on this form
+
+    
+    # Pass the full dictionary back
+    open_form('NameEmailPhone', record=self.record, search_queries=self.search_queries)
 
   #
   # save button click
@@ -31,7 +49,7 @@ class HomeAddress(HomeAddressTemplate):
     if changes:
       anvil.server.call('update_record', self.record, changes)
       Notification("Address Updated").show()
-    open_form('NameEmailPhone', record=self.record, search_term=self.search_term)
+    open_form('NameEmailPhone', record=self.record, search_queries=self.search_queries)
 
   #
   # reset button click
@@ -41,7 +59,7 @@ class HomeAddress(HomeAddressTemplate):
     self.handler.sync_ui_state(self, self.record)
 
   #
-  # cancel button click
+  # change text box
   #
-  def cancel_button_click(self, **event_args):
-    open_form('NameEmailPhone', record=self.record, search_term=self.search_term)
+  def change_text_box(self, **event_args):
+    self.handler.sync_ui_state(self, self.record)
