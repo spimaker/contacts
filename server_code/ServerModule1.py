@@ -3,6 +3,9 @@ import anvil.tables as tables
 from anvil.tables import app_tables
 import anvil.server
 
+#
+# search for record
+#
 @anvil.server.callable
 def search_for_record(criteria_dict=None, **kwargs):
   import anvil.tables.query as q
@@ -17,11 +20,17 @@ def search_for_record(criteria_dict=None, **kwargs):
       search_criteria[k] = q.ilike(f"%{v}%")
 
   return list(app_tables.contacts.search(**search_criteria))
+#
+# add record
+#
 
 @anvil.server.callable
 def add_record(data_dict):
   #Adds a new row using a dictionary of fields.
   return app_tables.contacts.add_row(**data_dict)
+#
+# update record
+#
 
 @anvil.server.callable
 def update_record(record, data_dict):
@@ -30,4 +39,13 @@ def update_record(record, data_dict):
     record.update(**data_dict)
     return True
   return False
+#
+# search for record by term
+#
+
+@anvil.server.callable
+def search_for_record_by_term(term):
+  # This finds records matching the last name to re-populate the list
+  # Adjust 'last_name' if you prefer searching a different column
+  return app_tables.your_table_name.search(last_name=q.ilike(f"%{term}%"))
   
