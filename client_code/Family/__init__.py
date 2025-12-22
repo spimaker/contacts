@@ -53,7 +53,7 @@ class Family(FamilyTemplate):
     changes = self.handler.get_changed_data(self)
     if changes:
       anvil.server.call("update_record", self.record, changes)
-      Notification("Address Updated").show()
+      Notification("Famiy Updated").show()
     open_form("NameEmailPhone", record=self.record, search_queries=self.search_queries)
 
   #

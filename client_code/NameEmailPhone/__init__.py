@@ -127,7 +127,20 @@ class NameEmailPhone(NameEmailPhoneTemplate):
                 search_queries=current_queries)
     else:
       alert("Please select a record first.")
+  #
+  # contacts button click
+  #
+  def contacts_button_click(self, **event_args):
+    if self.current_selected_record:
+      # Capture exactly what is in the boxes right now
+      fields = FIELD_CONFIG['main_search']
+      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
 
+      open_form('ContactInfo', 
+                record=self.current_selected_record, 
+                search_queries=current_queries)
+    else:
+      alert("Please select a record first.")
   #
   # clear button click
   #

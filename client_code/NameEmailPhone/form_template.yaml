@@ -227,7 +227,8 @@ components:
   name: home_address_button
   properties: {role: outlined-button, text: Home Address}
   type: Button
-- layout_properties: {grid_position: 'QKCULC,WWDNTO KMCYAS,NGJLOR'}
+- event_bindings: {click: contacts_button_click}
+  layout_properties: {grid_position: 'QKCULC,WWDNTO KMCYAS,NGJLOR'}
   name: contacts_button
   properties: {role: outlined-button, text: '    Contacts    '}
   type: Button
