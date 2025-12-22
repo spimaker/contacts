@@ -13,6 +13,7 @@ class ItemTemplate1(ItemTemplate1Template):
       self.first_name_display.text = self.item['first_name'] or ""
       self.last_name_display.text = self.item['last_name'] or ""
       self.home_email_display.text = self.item['home_email'] or ""
+      self.mobile_display.text = self.item['mobile'] or ""
 
     
   def select_checkbox_change(self, **event_args):

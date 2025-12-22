@@ -201,7 +201,7 @@ components:
   name: search_button
   properties: {role: outlined-button, text: Search}
   type: Button
-- event_bindings: {}
+- event_bindings: {click: clear_button_click}
   layout_properties: {grid_position: ',XAGBFW'}
   name: clear_button
   properties: {role: outlined-button, text: Clear}
