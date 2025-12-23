@@ -1,53 +1,255 @@
 components:
 - layout_properties: {grid_position: 'ILZHLJ,BWUKGH'}
-  name: record_id_1
-  properties: {}
+  name: person_id_1
+  properties: {visible: true}
   type: TextBox
 - layout_properties: {grid_position: 'ILZHLJ,NXFGBF'}
   name: record_id_label
-  properties: {align: center, text: Record ID}
+  properties: {align: center, text: Record ID, visible: true}
   type: Label
 - layout_properties: {grid_position: 'ILZHLJ,KSIVHB'}
-  name: record_id_2
-  properties: {}
+  name: person_id_2
+  properties: {visible: true}
   type: TextBox
 - event_bindings: {hide: get_record_button_click}
   layout_properties: {grid_position: 'EWOSCE,KWWUQJ'}
   name: get_record_button
-  properties: {role: outlined-button, text: Get Records}
+  properties: {role: outlined-button, text: Get Records, visible: true}
   type: Button
 - layout_properties: {grid_position: 'RUCYXK,ONJMWR'}
   name: spacer_1
-  properties: {height: 32}
+  properties: {height: 32, visible: true}
   type: Spacer
 - components:
   - layout_properties: {grid_position: 'BAUEPI,PNXAAA'}
     name: first_name_1
-    properties: {}
+    properties: {visible: true}
     type: TextBox
   layout_properties: {grid_position: 'LCNFZS,NGEPOF'}
   name: column_panel_1
-  properties: {}
+  properties: {visible: true}
   type: ColumnPanel
 - layout_properties: {grid_position: 'LCNFZS,HCBHVG'}
   name: first_name_label
-  properties: {align: center, text: First Name}
+  properties: {align: center, text: First Name, visible: true}
   type: Label
 - layout_properties: {grid_position: 'LCNFZS,VEDSMX'}
   name: first_name_2
-  properties: {}
+  properties: {visible: true}
   type: TextBox
 - layout_properties: {grid_position: 'ZKMVJO,IYJTSK'}
   name: last_name_1
-  properties: {}
+  properties: {visible: true}
   type: TextBox
 - layout_properties: {grid_position: 'ZKMVJO,ORUCSY'}
   name: last_name_label
-  properties: {align: center, text: Last Name}
+  properties: {align: center, text: Last Name, visible: true}
   type: Label
 - layout_properties: {grid_position: 'ZKMVJO,TCLECW'}
   name: last_name_2
+  properties: {visible: true}
+  type: TextBox
+- layout_properties: {grid_position: 'ZCIKLS,MPXSYL'}
+  name: spacer_2
+  properties: {height: 31.581512451171875, visible: true}
+  type: Spacer
+- layout_properties: {grid_position: 'HSKQOL,LDKAGS'}
+  name: summary_1
+  properties: {visible: true}
+  type: TextBox
+- layout_properties: {grid_position: 'HSKQOL,HTZEYY'}
+  name: summary_label
+  properties: {align: center, text: Summary, visible: true}
+  type: Label
+- layout_properties: {grid_position: 'HSKQOL,ANUNKV'}
+  name: summary_2
+  properties: {visible: true}
+  type: TextBox
+- layout_properties: {grid_position: 'JMOIIE,VVGROB'}
+  name: info_1
+  properties: {visible: true}
+  type: TextBox
+- layout_properties: {grid_position: 'JMOIIE,FCISPE'}
+  name: info_label
+  properties: {align: center, text: Info, visible: true}
+  type: Label
+- layout_properties: {grid_position: 'JMOIIE,GRJCAI'}
+  name: info_2
+  properties: {visible: true}
+  type: TextBox
+- layout_properties: {grid_position: 'YMEPUX,VCENTA'}
+  name: tags_1
+  properties: {visible: true}
+  type: TextBox
+- layout_properties: {grid_position: 'YMEPUX,TFRHTD'}
+  name: tags_label
+  properties: {align: center, text: Tags, visible: true}
+  type: Label
+- layout_properties: {grid_position: 'YMEPUX,TCEFVJ'}
+  name: tags_2
+  properties: {visible: true}
+  type: TextBox
+- layout_properties: {grid_position: 'KCJOYX,SMLQFB'}
+  name: type_1
+  properties: {visible: true}
+  type: TextBox
+- layout_properties: {grid_position: 'KCJOYX,FDEGXS'}
+  name: type_label
+  properties: {align: center, text: Type, visible: true}
+  type: Label
+- layout_properties: {grid_position: 'KCJOYX,TNAXSD'}
+  name: type_2
   properties: {}
   type: TextBox
-container: {type: ColumnPanel}
+- layout_properties: {grid_position: ',undefined'}
+  name: spouse_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: ',YKRRLU'}
+  name: spouse_label
+  properties: {align: center, text: Spouse}
+  type: Label
+- layout_properties: {grid_position: ',WBWXEC'}
+  name: spouse_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'QNZUZW,WJONHN'}
+  name: partner_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'QNZUZW,LGBHJD'}
+  name: partner_label
+  properties: {align: center, text: Partner, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'QNZUZW,JUKBOS'}
+  name: partner_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'BUVAVH,HKKFVX'}
+  name: child_1_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'BUVAVH,LZDCGK'}
+  name: child_1_label
+  properties: {align: center, text: Child 1, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'BUVAVH,IGCAAO'}
+  name: child_1_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'TSMWGD,WESGRN'}
+  name: child_2_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'TSMWGD,OBXWTX'}
+  name: child_2_label
+  properties: {align: center, text: Child 2, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'TSMWGD,OJRAKY'}
+  name: child_2_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'BGKOWV,QUJAPT'}
+  name: child_3_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'BGKOWV,BIUQKH'}
+  name: child_3_label
+  properties: {align: center, text: Child 3, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'BGKOWV,HVFNGQ'}
+  name: child_3_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'LCYJZR,BIWXCN'}
+  name: home_email_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'LCYJZR,GDWAAP'}
+  name: home_email_label
+  properties: {align: center, text: Home Email, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'LCYJZR,FPPSLH'}
+  name: home_email_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'IQWXQY,QEJLRZ'}
+  name: home_phone_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'IQWXQY,AXOZBE'}
+  name: home_phone_label
+  properties: {align: center, text: Home Phone, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'IQWXQY,NKHSHZ'}
+  name: home_phone_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'CRAEMR,RWHPGO'}
+  name: mobile_1
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'CRAEMR,IUFLZT'}
+  name: mobile_label
+  properties: {align: center, text: Mobile, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'CRAEMR,TXIERA'}
+  name: mobile_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'FIVPPN,YHXQCA'}
+  name: fax_1
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'FIVPPN,MGFGKK'}
+  name: fax_label
+  properties: {align: center, text: Fax, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'FIVPPN,KMMJNO'}
+  name: fax_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'SPQZSP,INRWEF'}
+  name: work_email_1
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'SPQZSP,OTSMEQ'}
+  name: work_email
+  properties: {align: center, text: Work Email, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'SPQZSP,AHXTHX'}
+  name: work_email_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'SUYVRB,ZZKTXM'}
+  name: workx_phone_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'SUYVRB,OBZYDS'}
+  name: workx_phone_label
+  properties: {align: center, text: Work Phone, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'SUYVRB,JODLQX'}
+  name: workx_phone_2
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'ZZZKGD,BVLXCT'}
+  name: website_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'ZZZKGD,HZNZDD'}
+  name: website_label
+  properties: {align: center, text: Website, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'ZZZKGD,ZADKPM'}
+  name: website_2
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'FAFWNN,EKLJQC', row_background: 'theme:Tertiary'}
+  name: spacer_3
+  properties: {height: 32}
+  type: Spacer
+container:
+  properties: {col_widths: '{}', visible: true}
+  type: ColumnPanel
 is_package: true
