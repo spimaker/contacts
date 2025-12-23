@@ -1,0 +1,52 @@
+components:
+- layout_properties: {grid_position: 'ILZHLJ,BWUKGH'}
+  name: record_id_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'ILZHLJ,NXFGBF'}
+  name: record_id_label
+  properties: {align: center, text: Record ID}
+  type: Label
+- layout_properties: {grid_position: 'ILZHLJ,KSIVHB'}
+  name: record_id_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'EWOSCE,KWWUQJ'}
+  name: get_record_button
+  properties: {role: outlined-button, text: Get Records}
+  type: Button
+- layout_properties: {grid_position: 'RUCYXK,ONJMWR'}
+  name: spacer_1
+  properties: {height: 32}
+  type: Spacer
+- components:
+  - layout_properties: {grid_position: 'BAUEPI,PNXAAA'}
+    name: first_name_1
+    properties: {}
+    type: TextBox
+  layout_properties: {grid_position: 'LCNFZS,NGEPOF'}
+  name: column_panel_1
+  properties: {}
+  type: ColumnPanel
+- layout_properties: {grid_position: 'LCNFZS,HCBHVG'}
+  name: first_name_label
+  properties: {align: center, text: First Name}
+  type: Label
+- layout_properties: {grid_position: 'LCNFZS,VEDSMX'}
+  name: first_name_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'ZKMVJO,IYJTSK'}
+  name: last_name_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'ZKMVJO,ORUCSY'}
+  name: last_name_label
+  properties: {align: center, text: Last Name}
+  type: Label
+- layout_properties: {grid_position: 'ZKMVJO,TCLECW'}
+  name: last_name_2
+  properties: {}
+  type: TextBox
+container: {type: ColumnPanel}
+is_package: true
