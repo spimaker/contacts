@@ -109,7 +109,7 @@ components:
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'IATLUM,MQYLXN'}
-  name: home_address_2_box
+  name: tags_box
   properties:
     margin: ['1', '15', '1', '15']
   type: TextBox
@@ -121,12 +121,12 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - layout_properties: {grid_position: 'VQZBHH,HELKAC'}
-  name: home_city_label
+  name: type_label
   properties:
     spacing:
       margin: ['1', null, '1', null]
       padding: ['1', '15', '1', '15']
-    text: 'Home City:'
+    text: 'Type:'
   type: Label
 - layout_properties: {grid_position: 'VQZBHH,BFXTQQ'}
   name: label_6
@@ -138,8 +138,10 @@ components:
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'BKQDLG,OSQVTL'}
-  name: home_city_box
+  name: type_box
   properties:
+    enabled: false
+    foreground: theme:Tertiary
     margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'BKQDLG,OHPNDG'}
@@ -150,12 +152,12 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - layout_properties: {grid_position: 'NJBAEG,AWRQDN'}
-  name: home_state_label
+  name: person_id_label
   properties:
     spacing:
       margin: ['1', null, '1', null]
       padding: ['1', '15', '1', '15']
-    text: Home State
+    text: 'Person ID:'
   type: Label
 - layout_properties: {grid_position: 'NJBAEG,MLVVEY'}
   name: label_8
@@ -167,8 +169,10 @@ components:
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'CVTSRD,LWFLNL'}
-  name: home_state_box
+  name: person_id_box
   properties:
+    enabled: false
+    foreground: theme:Tertiary
     margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'CVTSRD,BFFJMN'}
@@ -179,12 +183,12 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - layout_properties: {grid_position: 'BZXJHI,GJXQAD'}
-  name: home_postal_code_label
+  name: company_id_label
   properties:
     spacing:
       margin: ['1', null, '1', null]
       padding: ['1', '15', '1', '15']
-    text: Home Postal Code
+    text: 'Company ID:'
   type: Label
 - layout_properties: {grid_position: 'BZXJHI,JNVFYC'}
   name: label_10
@@ -196,8 +200,10 @@ components:
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'PDUPCC,HTSVSS'}
-  name: home_postal_code_box
+  name: company_id_box
   properties:
+    enabled: false
+    foreground: theme:Tertiary
     margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'PDUPCC,SPSTKU'}
@@ -208,12 +214,12 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - layout_properties: {grid_position: 'ZRTYHP,OIAMSF'}
-  name: home_country_label
+  name: sequnece_label
   properties:
     spacing:
       margin: ['1', '0', null, null]
       padding: ['1', '15', '1', '15']
-    text: Home Country
+    text: 'Sequence:'
   type: Label
 - layout_properties: {grid_position: 'ZRTYHP,LFGOEZ'}
   name: label_12
@@ -225,8 +231,10 @@ components:
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'IYHPZB,KWCLFD'}
-  name: home_country_box
+  name: sequence_box
   properties:
+    enabled: false
+    foreground: theme:Tertiary
     margin: ['1', '15', '1', '15']
   type: TextBox
 - layout_properties: {grid_position: 'IYHPZB,FHUJBM'}
@@ -237,12 +245,12 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - layout_properties: {grid_position: 'XTWXUC,NZJSEF'}
-  name: home_phone_label
+  name: date_created_label
   properties:
     spacing:
       margin: ['1', '15', '1', null]
       padding: ['1', null, '1', '15']
-    text: Home Phone
+    text: 'Date Created:'
   type: Label
 - layout_properties: {grid_position: 'XTWXUC,YRROAU'}
   name: label_14
@@ -254,8 +262,10 @@ components:
 - data_bindings: []
   event_bindings: {lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'ECAYZU,VKISIX'}
-  name: home_phone_box
+  name: date_created_box
   properties:
+    enabled: false
+    foreground: theme:Tertiary
     margin: ['1', '15', '11', '15']
   type: TextBox
 - layout_properties: {grid_position: 'ECAYZU,KWUTGK'}

@@ -6,6 +6,15 @@ import re
 
 class NameEmailPhone(NameEmailPhoneTemplate):
   def __init__(self, **properties):
+
+    #
+    # Conversion Runs - One Time - Comment after completing
+    #
+    stats = anvil.server.call('run_data_migration', test_mode=True)
+    #
+    # End of conversion run
+    #
+    
     self.init_components(**properties)
     self.handler = FieldHandler()
 
@@ -82,7 +91,7 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       anvil.server.call('update_record', self.current_selected_record, changes)
       Notification("Record Updated").show()
       self.handler.sync_ui_state(self, self.current_selected_record)
-
+  """
   #
   # home address button click
   #
@@ -141,6 +150,22 @@ class NameEmailPhone(NameEmailPhoneTemplate):
                 search_queries=current_queries)
     else:
       alert("Please select a record first.")
+
+  #
+  # summary button click
+  #
+  def summary_button_click(self, **event_args):
+    if self.current_selected_record:
+      # Capture exactly what is in the boxes right now
+      fields = FIELD_CONFIG['main_search']
+      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
+
+      open_form('SummaryData', 
+                record=self.current_selected_record, 
+                search_queries=current_queries)
+    else:
+      alert("Please select a record first.")
+  """      
   #
   # clear button click
   #
@@ -157,3 +182,30 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.summary_box.text = ""
     self.summary_box.visible = self.summary_label.visible = False
     self.repeating_panel_1.items = None
+
+#
+# Navigate to Subform
+#
+    
+  def navigate_to_subform(self, form_name):
+    if self.current_selected_record:
+      open_form(form_name, 
+                record=self.current_selected_record, 
+                search_queries=self.last_search_queries)
+#
+# subform button clicks
+#
+  def work_address_button_click(self, **event_args):
+    self.navigate_to_subform('WorkAddress')
+
+  def home_address_button_click(self, **event_args):
+    self.navigate_to_subform('HomeAddress')
+  
+  def family_button_click(self, **event_args):
+    self.navigate_to_subform('Family')  
+
+  def contacts_button_click(self, **event_args):
+    self.navigate_to_subform('ContactInfo')
+
+  def summary_button_click(self, **event_args):
+    self.navigate_to_subform('SummaryData')

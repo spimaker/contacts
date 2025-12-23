@@ -16,11 +16,11 @@ class SummaryData(SummaryDataTemplate):
 
     if self.record:
       # Set the non-editable display field at the top
-      # We use the record data directly since it's not in the 'home_address' config
+      # We use the record data directly since it's not in the 'contact_info' config
       self.full_name_box.text = self.record["full_name"]
 
-      # Load fields for home_address field group
-      self.handler.load_fields(self, self.record, "home_address")
+      # Load fields for contact_info field group
+      self.handler.load_fields(self, self.record, "summary_data")
 
   #
   # generic lost focus
@@ -60,7 +60,7 @@ class SummaryData(SummaryDataTemplate):
   # reset button click
   #
   def reset_button_click(self, **event_args):
-    self.handler.load_fields(self, self.record, "home_address")
+    self.handler.load_fields(self, self.record, "contact_info")
     self.handler.sync_ui_state(self, self.record)
 
   #

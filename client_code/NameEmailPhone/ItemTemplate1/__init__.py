@@ -20,7 +20,7 @@ class ItemTemplate1(ItemTemplate1Template):
     """This is the checkbox inside the row."""
     # When clicked, tell the Parent Form (NameEmailPhone) 
     # to display this specific record.
-    print(f"DEBUG: Row checkbox clicked for {self.item['last_name']}")
+    # print(f"DEBUG: Row checkbox clicked for {self.item['last_name']}")
     self.parent.raise_event('x-select-record', 
                             record=self.item, 
                             sender_checkbox=self.select)

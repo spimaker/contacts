@@ -242,7 +242,8 @@ components:
   name: family_button
   properties: {role: outlined-button, text: '      Family      '}
   type: Button
-- layout_properties: {grid_position: 'QKCULC,YUYBGN WWFPNS,CDRRNX'}
+- event_bindings: {click: summary_button_click}
+  layout_properties: {grid_position: 'QKCULC,YUYBGN WWFPNS,CDRRNX'}
   name: summary_button
   properties: {role: outlined-button, text: Summary & ID}
   type: Button
