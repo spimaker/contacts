@@ -119,4 +119,8 @@ def audit_by_name():
   return match_count
 
 @anvil.server.callable
-def dematch_individual_records():
+def dematch_individual_records(id1, id2):
+  record1 = app_tables.contacts.search(record_id=id1)
+  print(record1)
+  record2 = app_tables.contacts.search(record_id=id2)
+  print(record2)

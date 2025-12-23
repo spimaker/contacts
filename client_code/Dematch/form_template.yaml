@@ -11,7 +11,8 @@ components:
   name: record_id_2
   properties: {}
   type: TextBox
-- layout_properties: {grid_position: 'EWOSCE,KWWUQJ'}
+- event_bindings: {hide: get_record_button_click}
+  layout_properties: {grid_position: 'EWOSCE,KWWUQJ'}
   name: get_record_button
   properties: {role: outlined-button, text: Get Records}
   type: Button
