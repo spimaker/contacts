@@ -1,4 +1,4 @@
-from ._anvil_designer import DematchTemplate
+from ._anvil_designer import loadTemplate
 from anvil import *
 import anvil.server
 import anvil.tables as tables
@@ -6,7 +6,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 
 
-class Dematch(DematchTemplate):
+class load(loadTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
@@ -33,42 +33,48 @@ class Dematch(DematchTemplate):
     # Fill in the text boxes
     for i in [1,2]:
       record = records[i]
-      for field in fields:
+      for field in self.fields:
         component_name = f"{field}_{i}"
         component = getattr(self, component_name)
         component.text = record[field]
 
 
-  def load_record(self, rec, i, **event_args):
-    print("doing load record")
-    record = rec
-    print(record)
-    for field in fields:
-      component_name = f"{field}_{i}"
-      component_text = component.text
-      print(f"component is {component_text}")
-      #record[f"{field}] =  fself.{field}_{i}.text"
-      #print (f"database {field} = record[{field}]")
-      
-      #component_name = f"{field}_{i}"
-      #component = getattr(self, component_name)
-      #component.text = record[field]
+  def load_record(self, record, i):
+    # This takes the edited text from the screen and puts it into the Row object
+    updates = {}
+    for field in self.fields:
+      component = getattr(self, f"{field}_{i}")
+      updates[field] = component.text
+      print(f"updates[field] is {updates[field]}")
+  
+      # Update the actual database row
+    anvil.server.call('dematch_record_save', self.person_id, **updates)
+    return record
 
 
 
-  def save_left_button_click(self, rec1, **event_args):
-    print("calling load record")
-    print(f"rec1 is {rec1}")
-    # load_record(self, rec1, i, **event_args):
-    # Call server save record
-    # Delete record1 
-    return
+  def save_left_button_click(self, **event_args):
+    # 1. Update Rec 1 with the screen values
+    self.load_record(self.rec1, 1)
+  
+    # 2. Delete the OTHER record (Rec 2)
+    if self.rec2:
+      #self.rec2.delete()
+      Notification("Record 1 Saved, Record 2 Deleted").show()
+  
+      # 3. Clear the form or refresh
+    self.get_record_button_click()
 
   def save_right_button_click(self, **event_args):
-    # Load record with current values of record2
-    # Call server save record
-    # Delete record1 
-    return
+    # 1. Update Rec 2 with screen values
+    self.load_record(self.rec2, 2)
+
+    # 2. Delete the OTHER record (Rec 1)
+    if self.rec1:
+      #self.rec1.delete()
+      Notification("Record 2 Saved, Record 1 Deleted").show()
+
+    self.get_record_button_click()
 
 
 

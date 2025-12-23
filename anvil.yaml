@@ -146,5 +146,5 @@ services:
 - client_config: {}
   server_config: {file_table: files}
   source: /runtime/services/anvil/files.yml
-startup: {module: Dematch, type: form}
+startup: {module: load, type: form}
 startup_form: null

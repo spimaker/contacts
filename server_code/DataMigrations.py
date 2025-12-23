@@ -126,6 +126,13 @@ def dematch_individual_records(id):
 
 
 @anvil.server.callable
-def dematch_record_save(id):
-  return
+def dematch_record_save(record_id, updated_data):
+  # 1. Find the specific record by its internal Anvil ID
+  record = app_tables.contacts.get_by_id(record_id)
+
+  if record:
+    # 2. Update the record with the dictionary from the UI
+    record.update(**updated_data)
+    return True
+  return False
 
