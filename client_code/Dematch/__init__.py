@@ -1,4 +1,4 @@
-from ._anvil_designer import loadTemplate
+from ._anvil_designer import DematchTemplate
 from anvil import *
 import anvil.server
 import anvil.tables as tables
@@ -6,7 +6,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 
 
-class load(loadTemplate):
+class Dematch(DematchTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
@@ -18,7 +18,7 @@ class load(loadTemplate):
               'work_address_1', 'work_address_2', 'work_city', 'work_state', 
               'work_postal_code', 'workx_phone', 'spouse', 'partner', 'child_1', 
               'child_2', 'child_3', 'home_email', 'mobile', 'fax', 'work_email', 
-              'summary', 'info', 'tags', 'type'
+              'summary', 'info', 'tags', 'type', 'person_id'
              ] 
 
 
@@ -40,41 +40,73 @@ class load(loadTemplate):
 
 
   def load_record(self, record, i):
-    # This takes the edited text from the screen and puts it into the Row object
     updates = {}
     for field in self.fields:
       component = getattr(self, f"{field}_{i}")
-      updates[field] = component.text
-      print(f"updates[field] is {updates[field]}")
+      val = component.text
   
-      # Update the actual database row
-    anvil.server.call('dematch_record_save', self.person_id, **updates)
-    return record
+      # FIX: If the field is 'person_id', convert it to an integer
+      if field == 'person_id' and val:
+        try:
+          updates[field] = int(val)
+        except ValueError:
+          updates[field] = 0 # or handle error
+      else:
+        updates[field] = val
+  
+      # Now call the server with the cleaned dictionary
+    person_id_record = updates.get('person_id', 0)
+    anvil.server.call('dematch_record_save', person_id_record, updates)
 
 
 
   def save_left_button_click(self, **event_args):
-    # 1. Update Rec 1 with the screen values
-    self.load_record(self.rec1, 1)
+    if self.rec1 and self.rec2:
+      # Gather the data from the left side (Record 1)
+      updates = {}
+      for field in self.fields:
+        val = getattr(self, f"{field}_1").text
+        # Keep our integer conversion for the person_id
+        updates[field] = int(val) if field == 'person_id' else val
   
-    # 2. Delete the OTHER record (Rec 2)
-    if self.rec2:
-      #self.rec2.delete()
-      Notification("Record 1 Saved, Record 2 Deleted").show()
+        # Call the combined Server function
+        # Pass: Survivor ID, The Data, and the Duplicate ID to kill
+      success = anvil.server.call('dematch_and_delete', 
+                                  self.rec1['person_id'], 
+                                  updates, 
+                                  self.rec2['person_id'])
   
-      # 3. Clear the form or refresh
-    self.get_record_button_click()
-
+      if success:
+        Notification("Merged successfully! Duplicate deleted.").show()
+        # Clear the form
+        self.rec1 = None
+        self.rec2 = None
+      else:
+        alert("Could not find one of the records to process.")
+  
   def save_right_button_click(self, **event_args):
-    # 1. Update Rec 2 with screen values
-    self.load_record(self.rec2, 2)
-
-    # 2. Delete the OTHER record (Rec 1)
-    if self.rec1:
-      #self.rec1.delete()
-      Notification("Record 2 Saved, Record 1 Deleted").show()
-
-    self.get_record_button_click()
+    if self.rec1 and self.rec2:
+      # Gather the data from the right side (Record 2)
+      updates = {}
+      for field in self.fields:
+        val = getattr(self, f"{field}_2").text
+        # Keep our integer conversion for the person_id
+        updates[field] = int(val) if field == 'person_id' else val
+      
+        # Call the combined Server function
+        # Pass: Survivor ID, The Data, and the Duplicate ID to kill
+      success = anvil.server.call('dematch_and_delete', 
+                                  self.rec2['person_id'], 
+                                  updates, 
+                                  self.rec1['person_id'])
+    
+      if success:
+        Notification("Merged successfully! Duplicate deleted.").show()
+        # Clear the form
+        self.rec1 = None
+        self.rec2 = None
+      else:
+        alert("Could not find one of the records to process.")
 
 
 

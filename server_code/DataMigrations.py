@@ -126,13 +126,17 @@ def dematch_individual_records(id):
 
 
 @anvil.server.callable
-def dematch_record_save(record_id, updated_data):
-  # 1. Find the specific record by its internal Anvil ID
-  record = app_tables.contacts.get_by_id(record_id)
+def dematch_and_delete(survivor_pid, updated_data, duplicate_pid):
+  # 1. Get both records
+  survivor = app_tables.contacts.get(person_id=survivor_pid)
+  duplicate = app_tables.contacts.get(person_id=duplicate_pid)
 
-  if record:
-    # 2. Update the record with the dictionary from the UI
-    record.update(**updated_data)
+  if survivor and duplicate:
+    # 2. Update the survivor with the screen data
+    survivor.update(**updated_data)
+
+    # 3. Delete the duplicate
+    duplicate.delete()
     return True
-  return False
 
+  return False
