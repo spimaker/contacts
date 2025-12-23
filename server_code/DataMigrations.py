@@ -117,3 +117,6 @@ def audit_by_name():
 
   print(f"--- AUDIT COMPLETE --- Total name matches found: {match_count}")
   return match_count
+
+@anvil.server.callable
+def dematch_individual_records():
