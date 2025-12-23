@@ -10,7 +10,14 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     #
     # Conversion Runs - One Time - Comment after completing
     #
-    stats = anvil.server.call('run_data_migration', test_mode=True)
+    # This 'call' waits for the server to finish and returns the 'stats' dict
+    # results = anvil.server.call('audit_by_name')
+
+    # Print to the browser console (F12)
+    # print(results)
+
+    # Show the results to you in a popup
+    # alert(f"Scanned: {results['total_scanned']}\nMerged: {results['merged_count']}\nConflicts: {results['conflict_count']}")
     #
     # End of conversion run
     #

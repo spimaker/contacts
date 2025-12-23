@@ -3,83 +3,74 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
 import re
+import datetime
 
-
+@anvil.tables.in_transaction
+def _perform_single_merge(master, dup, updates):
+  if updates:
+    master.update(**updates)
+  dup.delete()
+  
 
 @anvil.server.callable
-def run_data_migration(test_mode=True):
-  # Fetch all rows
-  all_rows = list(app_tables.contacts.search())
+def run_pairwise_merge():
+  # --- CONFIGURATION ---
+  # RESTART_ID is now an integer (no quotes)
+  RESTART_ID = 1298932295
+  BATCH_SIZE = 250
+  # ---------------------
 
-  processed_names = set()
-  stats = {'total': 0, 'merged': 0, 'conflicts': 0, 'conflict_list': []}
+  print(f"--- Restarting at ID: {RESTART_ID} ---")
 
-  print(f"--- STARTING MIGRATION (Test Mode: {test_mode}) ---")
+  # Fetch records >= our restart ID
+  # Note: We must pass the ID as an integer for the Number column
+  all_rows = list(app_tables.contacts.search(
+    tables.order_by("person_id", ascending=True),
+    person_id=q.greater_than_or_equal_to(RESTART_ID)
+  ))[:BATCH_SIZE]
+  records_remaining = len(all_rows)
+  print(f"all rows {len(all_rows)}")
 
-  for i, row in enumerate(all_rows):
-    # 1. Ensure 'name' is a plain string. 
-    # We use str() and strip() to guarantee it's not a list or object.
-    raw_val = row['full_name']
-    if raw_val is None: continue
+  if not all_rows:
+    print("No records found at or after this ID.")
+    return
 
-    name = str(raw_val).strip()
+  stats = {'scanned': 0, 'deleted': 0}
+  record_1 = all_rows[0]
 
-    if not name or name in processed_names:
-      continue
+  for i in range(1, len(all_rows)):
+    record_2 = all_rows[i]
+    stats['scanned'] += 1
 
-    if i % 25 == 0:
-      print(f"[{i}/{len(all_rows)}] Checking: {name}")
+    # Safely get IDs and Names
+    id_1 = record_1['person_id']
+    name_1 = record_1['full_name'] or "No Name"
 
-      # 2. THE FIX: Ensure we are passing a STRING to ilike.
-      # We also wrap the search in a try/except to catch exactly where it fails.
-    try:
-      matches = list(app_tables.contacts.search(full_name=q.ilike(name)))
-    except Exception as e:
-      print(f"CRASH on search for: {name} (Type: {type(name)})")
-      print(f"Error: {e}")
-      continue
+    id_2 = record_2['person_id']
+    name_2 = record_2['full_name'] or "No Name"
 
-    if len(matches) > 1:
-      master = matches[0]
-      duplicates = matches[1:]
+    # LOGGING
+    records_remaining -= 1
+    print(f"[{stats['scanned']}] Compare: {id_1} ({name_1}) vs {id_2} ({name_2}) records remaining {records_remaining}")
 
-      for dup in duplicates:
-        can_merge = True
-        updates = {}
+    if id_1 == id_2:
+      print(f"   MATCH! Discarding previous record: {id_1}")
+      try:
+        # Discard record_1, and move record_2 into the 'master' position
+        record_1.delete()
+        stats['deleted'] += 1
+        record_1 = record_2
+      except Exception as e:
+        print(f"   Error deleting {id_1}: {e}")
+        # If delete fails, we still move forward to avoid a loop
+        record_1 = record_2
+    else:
+      # IDs are different, move the window forward
+      record_1 = record_2
 
-        # 3. Use the dict(row) approach to compare values safely
-        master_dict = dict(master)
-        dup_dict = dict(dup)
-
-        for col in dup_dict:
-          if col in ['full_name', 'person_id', 'date_created']: continue
-
-          m_val = master_dict.get(col)
-          d_val = dup_dict.get(col)
-
-          if d_val and not m_val:
-            updates[col] = d_val
-          elif d_val and m_val:
-            if str(d_val).strip() != str(m_val).strip():
-              can_merge = False
-              break
-
-        if can_merge:
-          stats['merged'] += 1
-          if not test_mode:
-            if updates: master.update(**updates)
-            dup.delete()
-        else:
-          stats['conflicts'] += 1
-          if name not in stats['conflict_list']:
-            stats['conflict_list'].append(name)
-
-    processed_names.add(name)
-    stats['total'] += 1
-
-  print(f"--- MIGRATION COMPLETE ---")
+  print(f"--- BATCH END --- Scanned: {stats['scanned']} | Deleted: {stats['deleted']}")
   return stats
-
+  
 
 
 def search_for_record_dupes(name):
@@ -89,3 +80,40 @@ def search_for_record_dupes(name):
     """
   # We use list() to ensure we have a static snapshot of the records
   return list(app_tables.contacts.search(full_name=q.ilike(name)))
+
+@anvil.server.callable
+def audit_by_name():
+  # Fetch all records sorted by name
+  # Note: We pull the whole table to ensure neighbors are truly alphabetical
+  all_rows = list(app_tables.contacts.search(
+    tables.order_by("full_name", ascending=True)
+  ))
+
+  print(f"--- STARTING NAME AUDIT ({len(all_rows)} records) ---")
+
+  match_count = 0
+
+  if len(all_rows) < 2:
+    print("Not enough records to compare.")
+    return
+
+  # Sliding window comparison
+  for i in range(len(all_rows) - 1):
+    row_1 = all_rows[i]
+    row_2 = all_rows[i+1]
+
+    # Get values and handle potential None types
+    name_1 = str(row_1['full_name'] or "").strip()
+    name_2 = str(row_2['full_name'] or "").strip()
+
+    # We only care about matches if the name isn't empty
+    if name_1 and name_1 == name_2:
+      match_count += 1
+      id_1 = row_1['person_id']
+      id_2 = row_2['person_id']
+
+      # Print both matches on a single line as requested
+      print(f"MATCH: '{name_1}' | Record 1 ID: {id_1} | Record 2 ID: {id_2}")
+
+  print(f"--- AUDIT COMPLETE --- Total name matches found: {match_count}")
+  return match_count
