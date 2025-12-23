@@ -245,6 +245,102 @@ components:
   name: website_2
   properties: {align: left}
   type: TextBox
+- layout_properties: {grid_position: 'JVQRUW,CORCNM'}
+  name: home_address_1_1
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'JVQRUW,BDDKID'}
+  name: home_address_1_label
+  properties: {align: center, text: Home Address 1, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'JVQRUW,CVTZNV'}
+  name: home_address_1_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'INOENX,NUDWHE'}
+  name: home_address_2_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'INOENX,UVIXUG'}
+  name: home_address_2_label
+  properties: {align: center, text: Home Address 2, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'INOENX,TVHAKX'}
+  name: home_address_2_2
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'GMJSDY,JQVHAI'}
+  name: home_city_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'GMJSDY,QORAHP'}
+  name: home_city_label
+  properties: {align: center, text: Home City, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'GMJSDY,ILIXYD'}
+  name: home_city_2
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'NSKDBL,DCLMLU'}
+  name: home_state_1
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'NSKDBL,IEFQDF'}
+  name: home_state_label
+  properties: {align: center, text: Home State, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'NSKDBL,GXLVJJ'}
+  name: home_state_2
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'UNEAQW,BGZCNR'}
+  name: home_postal_code_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'UNEAQW,YNQYWM'}
+  name: home_postal_code_label
+  properties: {align: center, text: Home Postal_Code, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'UNEAQW,JIDNAW'}
+  name: home_postal_code_2
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'KHKUVC,OKEFLL'}
+  name: company_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'KHKUVC,XXXMMI'}
+  name: company_label
+  properties: {align: center, text: Company, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'KHKUVC,GQTYVC'}
+  name: company_2
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'DJMNWN,GCHVSN'}
+  name: work_address_1_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'DJMNWN,YSIGKY'}
+  name: work_address_1_label
+  properties: {align: center, text: Work Address 1, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'DJMNWN,ZGBLEF'}
+  name: work_address_1_2
+  properties: {align: left}
+  type: TextBox
+- layout_properties: {grid_position: 'TGPNMS,MNTNDD'}
+  name: work_address_2_1
+  properties: {}
+  type: TextBox
+- layout_properties: {grid_position: 'TGPNMS,PCUCYA'}
+  name: work_address_2_label
+  properties: {align: center, text: Work Address 2, underline: false}
+  type: Label
+- layout_properties: {grid_position: 'TGPNMS,DHNBIG'}
+  name: work_address_2_2
+  properties: {align: left}
+  type: TextBox
 - layout_properties: {grid_position: 'FAFWNN,EKLJQC', row_background: 'theme:Tertiary'}
   name: spacer_3
   properties: {height: 32}
