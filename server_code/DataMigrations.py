@@ -124,3 +124,8 @@ def dematch_individual_records(id):
 
   return app_tables.contacts.get(person_id=val)
 
+
+@anvil.server.callable
+def dematch_record_save(id):
+  return
+

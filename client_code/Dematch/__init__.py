@@ -12,16 +12,23 @@ class Dematch(DematchTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
-    
+    self.phone_keywords = ['phone', 'mobile', 'fax', 'workx']
+    self.fields = ['first_name', 'last_name', 'home_address_1', 'home_address_2', 
+              'home_city', 'home_state', 'home_postal_code', 'home_phone',
+              'work_address_1', 'work_address_2', 'work_city', 'work_state', 
+              'work_postal_code', 'workx_phone', 'spouse', 'partner', 'child_1', 
+              'child_2', 'child_3', 'home_email', 'mobile', 'fax', 'work_email', 
+              'summary', 'info', 'tags', 'type'
+             ] 
+
 
   @handle("get_record_button", "click")
   def get_record_button_click(self, **event_args):
-    rec1 = anvil.server.call('dematch_individual_records', self.person_id_1.text)
-    rec2 = anvil.server.call('dematch_individual_records', self.person_id_2.text)
+    self.rec1 = anvil.server.call('dematch_individual_records', self.person_id_1.text)
+    self.rec2 = anvil.server.call('dematch_individual_records', self.person_id_2.text)
 
-    records = {1: rec1, 2: rec2}
-    
-    fields = ['first_name', 'last_name']  
+    records = {1: self.rec1, 2: self.rec2}
+
 
     # Fill in the text boxes
     for i in [1,2]:
@@ -30,17 +37,42 @@ class Dematch(DematchTemplate):
         component_name = f"{field}_{i}"
         component = getattr(self, component_name)
         component.text = record[field]
-        
+
+
+  def load_record(self, rec, i, **event_args):
+    print("doing load record")
+    record = rec
+    print(record)
+    for field in fields:
+      component_name = f"{field}_{i}"
+      component_text = component.text
+      print(f"component is {component_text}")
+      #record[f"{field}] =  fself.{field}_{i}.text"
+      #print (f"database {field} = record[{field}]")
       
+      #component_name = f"{field}_{i}"
+      #component = getattr(self, component_name)
+      #component.text = record[field]
 
 
-  
-    
 
-    fields = ['first_name', 'last_name']
+  def save_left_button_click(self, rec1, **event_args):
+    print("calling load record")
+    print(f"rec1 is {rec1}")
+    # load_record(self, rec1, i, **event_args):
+    # Call server save record
+    # Delete record1 
+    return
+
+  def save_right_button_click(self, **event_args):
+    # Load record with current values of record2
+    # Call server save record
+    # Delete record1 
+    return
 
 
-    """
+
+  """
     for field in fields:
       box = getattr(form, f"{field}_box")
       box.tag = field 
