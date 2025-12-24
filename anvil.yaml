@@ -130,7 +130,10 @@ db_schema:
       type: string
     server: full
     title: Files
-dependencies: []
+dependencies:
+- dep_id: dep_i26f94jli9go
+  resolution_hints: {app_id: EFLM43J7XPDJFX62, name: Clone of responsive, package_name: responsive}
+  version: {branch: master}
 name: Contacts
 package_name: Contacts
 renamed: true

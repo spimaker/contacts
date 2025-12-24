@@ -5,15 +5,15 @@ components:
     properties:
       border: ''
       spacing:
-        margin: ['2', null, '1', null]
-        padding: ['8', null, '1', null]
+        margin: ['1', null, '1', null]
+        padding: ['1', null, '1', null]
     type: Label
   - layout_properties: {grid_position: 'ALGLVI,ATRGKQ UYBABE,ZLOFIJ'}
     name: label_3
     properties:
       spacing:
-        margin: ['1', null, '2', null]
-        padding: ['1', null, '4', null]
+        margin: ['1', null, '1', null]
+        padding: ['1', null, '1', null]
     type: Label
   - data_bindings:
     - {code: 'self.item[''first_name'']', property: text, writeback: false}
@@ -21,8 +21,8 @@ components:
     name: first_name_display
     properties:
       spacing:
-        margin: ['2', null, '1', null]
-        padding: ['8', '25', '1', '25']
+        margin: ['1', null, '1', null]
+        padding: ['1', '25', '1', '25']
     type: Label
   - data_bindings:
     - {code: 'self.item[''home_email'']', property: text, writeback: false}
@@ -30,8 +30,8 @@ components:
     name: home_email_display
     properties:
       spacing:
-        margin: ['1', null, '2', null]
-        padding: ['1', '5', '4', '25']
+        margin: ['1', null, '1', null]
+        padding: ['1', '5', '1', '25']
     type: Label
   - data_bindings:
     - {code: 'self.item[''last_name'']', property: text, writeback: false}
@@ -39,8 +39,8 @@ components:
     name: last_name_display
     properties:
       spacing:
-        margin: [null, null, '1', null]
-        padding: ['8', '25', '1', '25']
+        margin: ['1', null, '1', null]
+        padding: ['1', '25', '1', '25']
     type: Label
   - data_bindings:
     - {code: 'self.item[''mobile'']', property: text, writeback: false}
@@ -49,15 +49,15 @@ components:
     properties:
       border: black
       spacing:
-        margin: ['1', null, '2', null]
-        padding: ['1', '25', '4', '25']
+        margin: ['1', null, '1', null]
+        padding: ['1', '25', '1', '25']
     type: Label
   - layout_properties: {grid_position: 'ALGLVI,HQYOQB LWYJRS,EHGQZM'}
     name: label_2
     properties:
       spacing:
-        margin: [null, null, '1', null]
-        padding: [null, null, '1', null]
+        margin: ['1', null, '1', null]
+        padding: ['1', null, '1', null]
     type: Label
   - event_bindings: {change: select_checkbox_change}
     layout_properties: {grid_position: 'ALGLVI,HQYOQB GJXGKS,ELSLDP'}
@@ -65,8 +65,8 @@ components:
     properties:
       align: left
       spacing:
-        margin: ['1', null, '2', null]
-        padding: ['1', null, '4', '40']
+        margin: ['1', null, '1', null]
+        padding: ['1', null, '1', '40']
       text: Select
     type: CheckBox
   layout_properties: {grid_position: 'NWDDXM,XNPSHH'}
@@ -74,9 +74,14 @@ components:
   properties:
     border: 1px black solid;
     spacing:
-      margin: ['2', null, '2', null]
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: ColumnPanel
 container:
-  properties: {border: ''}
+  properties:
+    border: ''
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', null, '1', null]
   type: ColumnPanel
 is_package: true
