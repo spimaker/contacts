@@ -4,6 +4,12 @@ import anvil.server
 from ..FormUtils import FieldHandler, FIELD_CONFIG
 import re
 
+# 1. ADD THESE IMPORTS HERE (at the top level)
+from .ItemTemplatePC import ItemTemplatePC
+from .ItemTemplateMobile import ItemTemplateMobile
+# Ensure the 'responsive' module is also imported
+from responsive import responsive as res
+
 class NameEmailPhone(NameEmailPhoneTemplate):
   def __init__(self, **properties):
 
@@ -85,8 +91,15 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       alert("Please enter at least one search criteria.")
       return
 
-    self.last_search_queries = search_data # Save for navigation
+    self.last_search_queries = search_data 
     results = anvil.server.call('search_for_record', search_data)
+
+    # 2. SELECT THE TEMPLATE (No 'from' statements needed here now)
+    if res.current_mode == 'mobile':
+      self.repeating_panel_1.item_template = ItemTemplateMobile
+    else:
+      self.repeating_panel_1.item_template = ItemTemplatePC
+
     self.repeating_panel_1.items = results
 
   #
