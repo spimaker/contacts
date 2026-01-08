@@ -274,7 +274,7 @@ components:
 - data_bindings: []
   layout_properties: {grid_position: 'LSRZSO,DQHJZZ'}
   name: repeating_panel_1
-  properties: {item_template: NameEmailPhone.ItemTemplate1}
+  properties: {item_template: NameEmailPhone.ItemTemplatePC}
   type: RepeatingPanel
 container:
   properties: {col_widths: '{}'}

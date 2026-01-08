@@ -1,4 +1,4 @@
-from ._anvil_designer import ItemTemplate1Template
+from ._anvil_designer import ItemTemplatePCTemplate
 from anvil import *
 import anvil.server
 import anvil.tables as tables
@@ -8,7 +8,7 @@ from anvil.tables import app_tables
 # Import the responsive dependency
 from responsive import responsive as res
 
-class ItemTemplate1(ItemTemplate1Template):
+class ItemTemplatePC(ItemTemplatePCTemplate):
   def __init__(self, **properties):
     # 1. Initialize Anvil components
     self.init_components(**properties)
