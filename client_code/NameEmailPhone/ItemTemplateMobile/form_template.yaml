@@ -60,6 +60,7 @@ components:
         padding: ['0', null, '0', null]
     type: Label
   - data_bindings: []
+    event_bindings: {change: select_checkbox_change}
     layout_properties: {col_xs: 0, row: VTXEAX, width_xs: 2}
     name: select
     properties:
