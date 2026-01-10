@@ -15,7 +15,8 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'ZURYSR,ATKEYT'}
+- data_bindings: []
+  layout_properties: {grid_position: 'ZURYSR,ATKEYT'}
   name: first_name_box
   properties:
     margin: ['1', '15', '1', '15']
@@ -191,20 +192,24 @@ components:
       margin: [null, null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- event_bindings: {click: add_update_button_click}
-  layout_properties: {grid_position: ',CTAAEU'}
-  name: add_update_button
-  properties: {role: outlined-button, text: '   Add / Update  '}
-  type: Button
 - event_bindings: {click: search_button_click}
-  layout_properties: {grid_position: ',UWCKYJ'}
+  layout_properties: {grid_position: ',CTAAEU XYGSPQ,MGILNC'}
   name: search_button
   properties: {role: outlined-button, text: '    Search    '}
   type: Button
+- event_bindings: {click: add_update_button_click}
+  layout_properties: {grid_position: ',CTAAEU LDQNDJ,YYRFXP'}
+  name: add_update_button
+  properties: {role: outlined-button, text: '   Add / Update  '}
+  type: Button
 - event_bindings: {click: clear_button_click}
-  layout_properties: {grid_position: ',XAGBFW'}
+  layout_properties: {grid_position: ',YSKGYE KCDITO,SMGTPS'}
   name: clear_button
   properties: {role: outlined-button, text: Clear}
+  type: Button
+- layout_properties: {grid_position: ',YSKGYE CHFRCD,XTNPSW'}
+  name: delete_button
+  properties: {role: outlined-button, text: Delete}
   type: Button
 - layout_properties: {grid_position: ',QZPUEX'}
   name: label_15

@@ -48,12 +48,30 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       if self.last_search_queries:
         for field, value in self.last_search_queries.items():
           box = getattr(self, f"{field}_box")
-          # If it's a phone, the handler will format it during search_button_click logic
           box.text = value 
 
-          # Re-run the actual search to populate the RepeatingPanel
+        # Re-run the actual search to populate the RepeatingPanel
         results = anvil.server.call('search_for_record', self.last_search_queries)
         self.repeating_panel_1.items = results
+
+    # --- NEW: REGISTER BOXES FOR ADD/UPDATE LOGIC ---
+    self.first_name_box.tag = "first_name"
+    self.last_name_box.tag = "last_name"
+    self.home_phone_box.tag = "home_phone"
+    self.mobile_box.tag = "mobile_phone"
+    self.home_email_box.tag = "home_email"
+    self.home_city_box.tag = "home_city"
+
+    self.boxes = [
+      self.first_name_box, self.last_name_box, self.home_phone_box,
+      self.mobile_box, self.home_email_box, self.home_city_box
+    ]
+    # Start the Add / Delete button non-visible
+    self.add_update_button.visible = False
+    # Start the Clear button non-visible
+    self.clear_button.visible = False
+    # Start theDelete button non-visible
+    self.delete_button.visible = False
 
   #
   # display record
@@ -68,12 +86,23 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       self.handler.load_fields(self, self.current_selected_record, 'main_search')
       self.summary_box.text = record['summary']
       self.summary_box.visible = self.summary_label.visible = True
+
+
+      # Show the Add/Update and Clear buttons because a record is now loaded for editing
+      self.add_update_button.visible = True
+      self.clear_button.visible = True
+      self.delete_button.visible = True
     else:
       self.current_checkbox = None
       self.current_selected_record = None
       self.handler.load_fields(self, None, 'main_search')
       self.summary_box.text = ""
       self.summary_box.visible = self.summary_label.visible = False
+      
+      # Hide the Add/Update and Clear buttons because the form is cleared/empty
+      self.add_update_button.visible = False
+      self.clear_button.visible = False
+      self.delete_button.visible = False
 
   #
   # search button click
@@ -107,85 +136,26 @@ class NameEmailPhone(NameEmailPhoneTemplate):
   #
   def add_update_button_click(self, **event_args):
     changes = self.handler.get_changed_data(self)
-    if self.current_selected_record and changes:
+
+    # Check if we actually have data to save first
+    if not changes:
+      Notification("No data entered").show()
+      return
+
+    if self.current_selected_record:
+      # --- UPDATE EXISTING ---
       anvil.server.call('update_record', self.current_selected_record, changes)
       Notification("Record Updated").show()
-      self.handler.sync_ui_state(self, self.current_selected_record)
-  """
-  #
-  # home address button click
-  #
-  def home_address_button_click(self, **event_args):
-    if self.current_selected_record:
-      # Capture exactly what is in the boxes right now
-      fields = FIELD_CONFIG['main_search']
-      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
-
-      open_form('HomeAddress', 
-                record=self.current_selected_record, 
-                search_queries=current_queries)
     else:
-      alert("Please select a record first.")
+      # --- ADD NEW ---
+      # Capture the new record so the form knows what it's looking at now
+      new_rec = anvil.server.call('add_record', changes)
+      self.current_selected_record = new_rec
+      Notification("New Record Added").show()
 
-  #
-  # work address button click
-  #
-  def work_address_button_click(self, **event_args):
-    if self.current_selected_record:
-      # Capture exactly what is in the boxes right now
-      fields = FIELD_CONFIG['main_search']
-      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
-
-      open_form('WorkAddress', 
-                record=self.current_selected_record, 
-                search_queries=current_queries)
-    else:
-      alert("Please select a record first.")
-
-  #
-  # family button click
-  #
-  def family_button_click(self, **event_args):
-    if self.current_selected_record:
-      # Capture exactly what is in the boxes right now
-      fields = FIELD_CONFIG['main_search']
-      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
-
-      open_form('Family', 
-                record=self.current_selected_record, 
-                search_queries=current_queries)
-    else:
-      alert("Please select a record first.")
-  #
-  # contacts button click
-  #
-  def contacts_button_click(self, **event_args):
-    if self.current_selected_record:
-      # Capture exactly what is in the boxes right now
-      fields = FIELD_CONFIG['main_search']
-      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
-
-      open_form('ContactInfo', 
-                record=self.current_selected_record, 
-                search_queries=current_queries)
-    else:
-      alert("Please select a record first.")
-
-  #
-  # summary button click
-  #
-  def summary_button_click(self, **event_args):
-    if self.current_selected_record:
-      # Capture exactly what is in the boxes right now
-      fields = FIELD_CONFIG['main_search']
-      current_queries = {f: getattr(self, f"{f}_box").text for f in fields}
-
-      open_form('SummaryData', 
-                record=self.current_selected_record, 
-                search_queries=current_queries)
-    else:
-      alert("Please select a record first.")
-  """      
+    # Reset UI (turn text black, etc.)
+    self.handler.sync_ui_state(self, self.current_selected_record)
+       
   #
   # clear button click
   #
@@ -202,6 +172,24 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.summary_box.text = ""
     self.summary_box.visible = self.summary_label.visible = False
     self.repeating_panel_1.items = None
+
+    # --- Make Add/Update and Clear butttons non-visible
+    self.add_update_button.visible = False
+    self.clear_button.visible = False
+
+# 
+# delete button click
+#
+  def delete_button_click(self, **event_args):
+    # 1. Ask for confirmation
+    if confirm("Are you sure you want to delete this contact? This cannot be undone."):
+      # 2. Call the server to delete
+      anvil.server.call('delete_record', self.current_selected_record)
+      Notification("Record Deleted").show()
+
+    # 3. Clean up the UI
+    # We reuse your clear_button_click logic to reset the form and hide buttons
+    self.clear_button_click()
 
 #
 # Navigate to Subform

@@ -48,15 +48,24 @@ class FieldHandler:
   #
   def get_changed_data(self, form):
     changes = {}
+    is_new = form.current_selected_record is None
+
     if hasattr(form, 'boxes'):
+      print(f"DEBUG: Found {len(form.boxes)} boxes") # Is this 0?
       for box in form.boxes:
-        if box.foreground == "red":
+        # Print the state of every box to the console
+        print(f"DEBUG: Box Tag: {box.tag}, Color: {box.foreground}, Text: {box.text}")
+
+        if (box.foreground == "red") or (is_new and box.text):
           val = box.text
           if any(k in box.tag.lower() for k in self.phone_keywords):
             val = re.sub(r"\D", "", str(val))
           changes[box.tag] = val
-    return changes 
+    else:
+      print("DEBUG: form has no attribute 'boxes'")
 
+    print(f"DEBUG: Returning changes: {changes}")
+    return changes
   #
   # sync ui state
   #

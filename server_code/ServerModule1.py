@@ -48,4 +48,14 @@ def search_for_record_by_term(term):
   # This finds records matching the last name to re-populate the list
   # Adjust 'last_name' if you prefer searching a different column
   return app_tables.your_table_name.search(last_name=q.ilike(f"%{term}%"))
+
+#
+# Delete Record
+#
+@anvil.server.callable
+def delete_record(record):
+  if record:
+    record.delete()
+    return True
+  return False
   
