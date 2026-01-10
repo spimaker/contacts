@@ -98,3 +98,44 @@ class FieldHandler:
     if hasattr(form, 'cancel_button'):
       # Set to red if dirty, back to black (default) if clean
       form.cancel_button.foreground = "red" if any_changes else "black"
+
+  #
+  # format and compare (Single Box)
+  #
+  def format_and_compare(self, form, box, config_key):
+    """
+    Checks a single box against the database when it loses focus.
+    Turns text RED if changed, BLACK if it matches the DB.
+    """
+    record = getattr(form, 'current_selected_record', None)
+    if not record:
+      return
+
+    field_name = box.tag.lower()
+    is_phone = any(k in field_name for k in self.phone_keywords)
+
+    # 1. Format if it's a phone number
+    if is_phone:
+      box.text = self.format_phone(box.text)
+
+    # 2. Prepare values for comparison
+    current_val = box.text if box.text else ""
+    db_val = record[box.tag] if (record and record[box.tag]) else ""
+
+    if is_phone:
+      comp_current = re.sub(r"\D", "", str(current_val))
+      comp_db = re.sub(r"\D", "", str(db_val))
+    else:
+      comp_current = str(current_val).strip()
+      comp_db = str(db_val).strip()
+
+    # 3. Set visual state
+    is_dirty = comp_current != comp_db
+    box.foreground = "red" if is_dirty else "black"
+    box.italic = is_dirty
+
+    # 4. Optional: Update Save Button visibility based on ALL boxes
+    if hasattr(form, 'save_button'):
+      # We check if ANY box in the form is currently red
+      any_red = any(b.foreground == "red" for b in getattr(form, 'boxes', []))
+      form.save_button.visible = any_red
