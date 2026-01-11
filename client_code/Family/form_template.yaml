@@ -51,7 +51,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'OPOFXJ,IRGABA'}
   name: spouse_box
   properties:
@@ -109,7 +109,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'IATLUM,MQYLXN'}
   name: child_1_box
   properties:
@@ -138,7 +138,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'BKQDLG,OSQVTL'}
   name: child_2_box
   properties:
@@ -167,7 +167,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'CVTSRD,LWFLNL'}
   name: child_3_box
   properties:

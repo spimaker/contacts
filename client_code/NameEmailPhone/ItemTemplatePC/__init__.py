@@ -20,7 +20,7 @@ class ItemTemplatePC(ItemTemplatePCTemplate):
 
     if node:
       # We found the form! Call the display_record method
-      node.display_record(self.item, self.select_checkbox)
+      node.display_record(self.item, self.select)
     else:
       # If this prints, it means the template isn't properly attached to the form
       print("DEBUG: Could not find NameEmailPhone parent form")

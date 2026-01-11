@@ -49,7 +49,8 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'WOFEFH,ORPPMO'}
+- event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  layout_properties: {grid_position: 'WOFEFH,ORPPMO'}
   name: summary_box
   properties:
     margin: ['1', '15', '1', '15']
@@ -78,7 +79,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'OPOFXJ,IRGABA'}
   name: info_box
   properties:
@@ -107,7 +108,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'IATLUM,MQYLXN'}
   name: tags_box
   properties:
@@ -136,7 +137,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'BKQDLG,OSQVTL'}
   name: type_box
   properties:
@@ -167,7 +168,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {change: \}
   layout_properties: {grid_position: 'CVTSRD,LWFLNL'}
   name: person_id_box
   properties:
@@ -198,7 +199,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'PDUPCC,HTSVSS'}
   name: company_id_box
   properties:
@@ -229,7 +230,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'IYHPZB,KWCLFD'}
   name: sequence_box
   properties:
@@ -260,7 +261,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'ECAYZU,VKISIX'}
   name: date_created_box
   properties:

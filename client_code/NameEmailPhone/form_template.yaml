@@ -207,7 +207,8 @@ components:
   name: clear_button
   properties: {role: outlined-button, text: Clear}
   type: Button
-- layout_properties: {grid_position: ',YSKGYE CHFRCD,XTNPSW'}
+- event_bindings: {click: delete_button_click}
+  layout_properties: {grid_position: ',YSKGYE CHFRCD,XTNPSW'}
   name: delete_button
   properties: {role: outlined-button, text: Delete}
   type: Button

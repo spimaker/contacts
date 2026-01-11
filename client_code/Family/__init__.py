@@ -1,70 +1,45 @@
 from ._anvil_designer import FamilyTemplate
-from anvil import *
-import anvil.tables as tables
-import anvil.tables.query as q
-from anvil.tables import app_tables
-import anvil.server
 from ..FormUtils import FieldHandler
-
+from ..ButtonAction import ButtonAction
 
 class Family(FamilyTemplate):
   def __init__(self, **properties):
-    self.record = properties.get("record")
-    self.search_queries = properties.get("search_queries", {})
-    self.init_components(**properties)
+    # 1. Initialize logic and data
     self.handler = FieldHandler()
+    self.current_selected_record = properties.get('record')
+    self.last_search_queries = properties.get('search_queries', {})
 
-    if self.record:
-      # Set the non-editable display field at the top
-      # We use the record data directly since it's not in the 'home_address' config
-      self.full_name_box.text = self.record["full_name"]
+    self.init_components(**properties)
 
-      # Load fields for family field group
-      self.handler.load_fields(self, self.record, "family")
+    # 2. Load the data
+    if self.current_selected_record:
+      # Display the person's name at the top
+      self.full_name_box.text = self.current_selected_record['full_name']
 
-  #
-  # generic lost focus
-  #
+      # Tell the handler to use the 'family' list from FIELD_CONFIG
+      self.handler.load_fields(self, self.current_selected_record, 'family')
+
+    # 3. Initial UI state
+    self.save_button.visible = self.reset_button.visible = False
+
+  # --- EVENT HANDLERS ---
+
+  def any_box_change(self, **event_args):
+    # Triggers ButtonAction to show Save/Reset buttons
+    ButtonAction.handle_change(self)
+
   def generic_lost_focus(self, **event_args):
-    """Triggers the red-text highlighting when the user clicks out of a box."""
-    self.handler.sync_ui_state(self, self.record)
+    # Passes 'family' so handler knows which DB columns to compare against
+    ButtonAction.handle_lost_focus(self, event_args['sender'], 'family')
 
-  #
-  # cancel button click
-  #
-  def cancel_button_click(self, **event_args):
-    """Checks for unsaved changes before returning to the main form."""
-
-    # If the save button is visible, it means the form is 'dirty' (has red text)
-    if self.save_button.visible:
-      user_choice = confirm(
-        "You have unsaved changes. Are you sure you want to discard them?"
-      )
-      if not user_choice:
-        return  # User clicked 'Cancel' on the popup, so stay on this form
-
-    # Pass the full dictionary back
-    open_form("NameEmailPhone", record=self.record, search_queries=self.search_queries)
-
-  #
-  # save button click
-  #
   def save_button_click(self, **event_args):
-    changes = self.handler.get_changed_data(self)
-    if changes:
-      anvil.server.call("update_record", self.record, changes)
-      Notification("Famiy Updated").show()
-    open_form("NameEmailPhone", record=self.record, search_queries=self.search_queries)
+    # Saves changes to the 'family' fields and returns home
+    ButtonAction.handle_save(self, 'family')
 
-  #
-  # reset button click
-  #
+  def cancel_button_click(self, **event_args):
+    # Checks for unsaved changes and returns home
+    ButtonAction.handle_cancel(self)
+
   def reset_button_click(self, **event_args):
-    self.handler.load_fields(self, self.record, "home_address")
-    self.handler.sync_ui_state(self, self.record)
-
-  #
-  # change text box
-  #
-  def change_text_box(self, **event_args):
-    self.handler.sync_ui_state(self, self.record)
+    # Reverts all 'family' fields to original DB values
+    ButtonAction.handle_reset(self, 'family')

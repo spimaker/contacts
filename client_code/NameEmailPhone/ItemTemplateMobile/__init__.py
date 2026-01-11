@@ -14,6 +14,10 @@ class ItemTemplateMobile(ItemTemplateMobileTemplate):
 
   def select_checkbox_change(self, **event_args):
     """Allows the main search screen to react when this card is checked"""
-    self.parent.raise_event('x-select-record', 
-                            record=self.item, 
-                            sender_checkbox=self.select)
+    # Finding the parent form using the same logic as PC is safer
+    node = self
+    while node is not None and node.__class__.__name__ != 'NameEmailPhone':
+      node = node.parent
+
+    if node:
+      node.display_record(self.item, self.select)

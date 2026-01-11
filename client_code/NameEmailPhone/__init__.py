@@ -15,13 +15,12 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.init_components(**properties)
     self.handler = FieldHandler()
 
-    # --- ADD THESE TRACKERS HERE ---
+    # 1. Initialize trackers and capture passed data
     self.current_checkbox = None
     self.current_selected_record = properties.get('record')
     self.last_search_queries = properties.get('search_queries', {})
-    # ------------------------------
 
-    # NEW: REGISTER BOXES
+    # 2. Re-register the UI boxes for the handler
     self.first_name_box.tag = "first_name"
     self.last_name_box.tag = "last_name"
     self.home_phone_box.tag = "home_phone"
@@ -34,34 +33,47 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       self.mobile_box, self.home_email_box, self.home_city_box
     ]
 
-    # 2. Check if we returned with a record selected
+    # 3. RESTORE SEARCH STATE (If returning from a subform)
+    if self.last_search_queries:
+      # Restore the text in the search boxes
+      for field, value in self.last_search_queries.items():
+        box = getattr(self, f"{field}_box", None)
+        if box: 
+          box.text = value 
+
+      # Re-run the search to fill the repeating panel
+      results = anvil.server.call('search_for_record', self.last_search_queries)
+      self.repeating_panel_1.items = results
+
+    # 4. RESTORE RECORD SELECTION (If returning from a subform)
     if self.current_selected_record:
+      # Fill the editing boxes with the selected record's data
       self.handler.load_fields(self, self.current_selected_record, 'main_search')
 
       # Populate the summary box
       self.summary_box.text = self.current_selected_record['summary']
       self.summary_box.visible = self.summary_label.visible = True
 
-      # 3. Restore search results if they exist
-      if self.last_search_queries:
-        for field, value in self.last_search_queries.items():
-          # Safeguard in case field names don't match exactly
-          box = getattr(self, f"{field}_box", None)
-          if box: box.text = value 
-
-        results = anvil.server.call('search_for_record', self.last_search_queries)
-        self.column_panel_1.items = results
-
-      # Show buttons because we HAVE a record
+      # Show the action buttons
       self.add_update_button.visible = True
       self.clear_button.visible = True
       self.delete_button.visible = True
 
+      # --- SYNC THE CHECKBOX ---
+      # Loop through the rows we just created in the repeating panel
+      # to find the one that matches our record and check its box.
+      for row in self.repeating_panel_1.get_components():
+        if row.item == self.current_selected_record:
+          row.select.checked = True
+          self.current_checkbox = row.select
+          break
     else:
-      # ONLY hide them if we DON'T have a record
+      # Start with buttons hidden if no record is selected
       self.add_update_button.visible = False
       self.clear_button.visible = False
       self.delete_button.visible = False
+
+      
   #
   # display record
   #

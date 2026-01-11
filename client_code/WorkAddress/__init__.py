@@ -1,70 +1,38 @@
 from ._anvil_designer import WorkAddressTemplate
-from anvil import *
-import anvil.tables as tables
-import anvil.tables.query as q
-from anvil.tables import app_tables
-import anvil.server
 from ..FormUtils import FieldHandler
-
+from ..ButtonAction import ButtonAction
 
 class WorkAddress(WorkAddressTemplate):
   def __init__(self, **properties):
-    self.record = properties.get("record")
-    self.search_queries = properties.get("search_queries", {})
-    self.init_components(**properties)
+    # 1. Setup Logic and Data
     self.handler = FieldHandler()
+    self.current_selected_record = properties.get('record')
+    self.last_search_queries = properties.get('search_queries', {})
 
-    if self.record:
-      # Set the non-editable display field at the top
-      # We use the record data directly since it's not in the 'work_address' config
-      self.full_name_box.text = self.record["full_name"]
+    self.init_components(**properties)
 
-      # Load fields for work_address field group
-      self.handler.load_fields(self, self.record, "work_address")
+    # 2. Load the data using 'work_address' configuration
+    if self.current_selected_record:
+      self.full_name_box.text = self.current_selected_record['full_name']
+      self.handler.load_fields(self, self.current_selected_record, 'work_address')
 
-  #
-  # generic lost focus
-  #
+    # 3. Initial UI state
+    self.save_button.visible = self.reset_button.visible = False
+
+  # --- EVENT HANDLERS ---
+
+  def any_box_change(self, **event_args):
+    ButtonAction.handle_change(self)
+
   def generic_lost_focus(self, **event_args):
-    """Triggers the red-text highlighting when the user clicks out of a box."""
-    self.handler.sync_ui_state(self, self.record)
+    # Links validation to the work_address field list
+    ButtonAction.handle_lost_focus(self, event_args['sender'], 'work_address')
 
-  #
-  # cancel button click
-  #
-  def cancel_button_click(self, **event_args):
-    """Checks for unsaved changes before returning to the main form."""
-
-    # If the save button is visible, it means the form is 'dirty' (has red text)
-    if self.save_button.visible:
-      user_choice = confirm(
-        "You have unsaved changes. Are you sure you want to discard them?"
-      )
-      if not user_choice:
-        return  # User clicked 'Cancel' on the popup, so stay on this form
-
-    # Pass the full dictionary back
-    open_form("NameEmailPhone", record=self.record, search_queries=self.search_queries)
-
-  #
-  # save button click
-  #
   def save_button_click(self, **event_args):
-    changes = self.handler.get_changed_data(self)
-    if changes:
-      anvil.server.call("update_record", self.record, changes)
-      Notification("Address Updated").show()
-    open_form("NameEmailPhone", record=self.record, search_queries=self.search_queries)
+    ButtonAction.handle_save(self, 'work_address')
 
-  #
-  # reset button click
-  #
+  def cancel_button_click(self, **event_args):
+    ButtonAction.handle_cancel(self)
+
   def reset_button_click(self, **event_args):
-    self.handler.load_fields(self, self.record, "work_address")
-    self.handler.sync_ui_state(self, self.record)
-
-  #
-  # change text box
-  #
-  def change_text_box(self, **event_args):
-    self.handler.sync_ui_state(self, self.record)
+    ButtonAction.handle_reset(self, 'work_address')
