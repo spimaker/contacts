@@ -12,49 +12,16 @@ from responsive import responsive as res
 
 class NameEmailPhone(NameEmailPhoneTemplate):
   def __init__(self, **properties):
-
-    #
-    # Conversion Runs - One Time - Comment after completing
-    #
-    # This 'call' waits for the server to finish and returns the 'stats' dict
-    # results = anvil.server.call('audit_by_name')
-
-    # Print to the browser console (F12)
-    # print(results)
-
-    # Show the results to you in a popup
-    # alert(f"Scanned: {results['total_scanned']}\nMerged: {results['merged_count']}\nConflicts: {results['conflict_count']}")
-    #
-    # End of conversion run
-    #
-    
     self.init_components(**properties)
     self.handler = FieldHandler()
 
-    # 1. Capture incoming record and the FULL search dictionary
+    # --- ADD THESE TRACKERS HERE ---
+    self.current_checkbox = None
     self.current_selected_record = properties.get('record')
     self.last_search_queries = properties.get('search_queries', {})
-    self.current_checkbox = None
+    # ------------------------------
 
-    self.repeating_panel_1.set_event_handler('x-select-record', self.display_record)
-
-    # 2. Re-hydrate UI if returning from a sub-form
-    if self.current_selected_record:
-      self.handler.load_fields(self, self.current_selected_record, 'main_search')
-      self.summary_box.text = self.current_selected_record['summary']
-      self.summary_box.visible = self.summary_label.visible = True
-
-      # 3. If we have saved queries, restore the search boxes and the list
-      if self.last_search_queries:
-        for field, value in self.last_search_queries.items():
-          box = getattr(self, f"{field}_box")
-          box.text = value 
-
-        # Re-run the actual search to populate the RepeatingPanel
-        results = anvil.server.call('search_for_record', self.last_search_queries)
-        self.repeating_panel_1.items = results
-
-    # --- NEW: REGISTER BOXES FOR ADD/UPDATE LOGIC ---
+    # NEW: REGISTER BOXES
     self.first_name_box.tag = "first_name"
     self.last_name_box.tag = "last_name"
     self.home_phone_box.tag = "home_phone"
@@ -66,13 +33,35 @@ class NameEmailPhone(NameEmailPhoneTemplate):
       self.first_name_box, self.last_name_box, self.home_phone_box,
       self.mobile_box, self.home_email_box, self.home_city_box
     ]
-    # Start the Add / Delete button non-visible
-    self.add_update_button.visible = False
-    # Start the Clear button non-visible
-    self.clear_button.visible = False
-    # Start theDelete button non-visible
-    self.delete_button.visible = False
 
+    # 2. Check if we returned with a record selected
+    if self.current_selected_record:
+      self.handler.load_fields(self, self.current_selected_record, 'main_search')
+
+      # Populate the summary box
+      self.summary_box.text = self.current_selected_record['summary']
+      self.summary_box.visible = self.summary_label.visible = True
+
+      # 3. Restore search results if they exist
+      if self.last_search_queries:
+        for field, value in self.last_search_queries.items():
+          # Safeguard in case field names don't match exactly
+          box = getattr(self, f"{field}_box", None)
+          if box: box.text = value 
+
+        results = anvil.server.call('search_for_record', self.last_search_queries)
+        self.column_panel_1.items = results
+
+      # Show buttons because we HAVE a record
+      self.add_update_button.visible = True
+      self.clear_button.visible = True
+      self.delete_button.visible = True
+
+    else:
+      # ONLY hide them if we DON'T have a record
+      self.add_update_button.visible = False
+      self.clear_button.visible = False
+      self.delete_button.visible = False
   #
   # display record
   #

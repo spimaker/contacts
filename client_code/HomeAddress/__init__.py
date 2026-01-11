@@ -68,18 +68,16 @@ class HomeAddress(HomeAddressTemplate):
   # save button click
   #
   def save_button_click(self, **event_args):
-    """Saves changes and returns to the main NameEmailPhone form."""
-    changes = self.handler.get_changed_data(self)
+  changes = self.handler.get_changed_data(self)
 
-    if changes and self.current_selected_record:
-      # Save the specific changes found by the handler
-      anvil.server.call('update_record', self.current_selected_record, changes)
-      anvil.Notification("Home Address Updated").show()
+  if changes and self.current_selected_record:
+    anvil.server.call('update_record', self.current_selected_record, changes)
+    anvil.Notification("Home Address Updated").show()
 
-    # Return to main form while preserving the current record and search state
-    anvil.open_form('NameEmailPhone', 
-                    record=self.current_selected_record, 
-                    search_queries=self.last_search_queries)
+    # Passing the objects back to the main form
+    open_form('NameEmailPhone', 
+              record=self.current_selected_record, 
+              search_queries=self.last_search_queries)
   
   #
   # cancel button click

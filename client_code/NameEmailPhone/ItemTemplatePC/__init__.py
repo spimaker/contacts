@@ -13,7 +13,14 @@ class ItemTemplatePC(ItemTemplatePCTemplate):
       self.mobile_display.text = self.item['mobile'] or ""
 
   def select_checkbox_change(self, **event_args):
-    """Notify NameEmailPhone that this record was selected"""
-    self.parent.raise_event('x-select-record', 
-                            record=self.item, 
-                            sender_checkbox=self.select)
+    # Search upwards through the UI tree to find the main form by name
+    node = self
+    while node is not None and node.__class__.__name__ != 'NameEmailPhone':
+      node = node.parent
+
+    if node:
+      # We found the form! Call the display_record method
+      node.display_record(self.item, self.select_checkbox)
+    else:
+      # If this prints, it means the template isn't properly attached to the form
+      print("DEBUG: Could not find NameEmailPhone parent form")
