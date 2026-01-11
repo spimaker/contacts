@@ -77,24 +77,35 @@ class FieldHandler:
   #
   def sync_ui_state(self, form, record):
     any_changes = False
+    # Use the form's boxes list we established earlier
     for box in form.boxes:
       field_name = box.tag.lower()
       is_phone = any(k in field_name for k in self.phone_keywords)
+
       if is_phone:
         box.text = self.format_phone(box.text)
+
       current_val = box.text if box.text else ""
+
+      # LOGIC UPDATE: If record exists, get its value. If not, db_val is empty string.
       db_val = record[box.tag] if (record and record[box.tag]) else ""
+
       if is_phone:
         comp_current = re.sub(r"\D", "", str(current_val))
         comp_db = re.sub(r"\D", "", str(db_val))
       else:
         comp_current = str(current_val).strip()
         comp_db = str(db_val).strip()
-      is_dirty = comp_current != comp_db
-      box.foreground = "red" if is_dirty else ""
+
+      # If record is None and box has text, is_dirty becomes True
+      # Use this for a safer comparison
+      is_dirty = str(comp_current or "").strip() != str(comp_db or "").strip()
+
+      box.foreground = "red" if is_dirty else "black"
       box.italic = is_dirty
       if is_dirty: any_changes = True
 
+    # Button Visibility Logic
     if hasattr(form, 'save_button'):
       form.save_button.visible = any_changes
     if hasattr(form, 'reset_button'):
@@ -102,9 +113,7 @@ class FieldHandler:
 
     # Update Cancel Button Color
     if hasattr(form, 'cancel_button'):
-      # Set to red if dirty, back to black (default) if clean
       form.cancel_button.foreground = "red" if any_changes else "black"
-
   #
   # format and compare (Single Box)
   #

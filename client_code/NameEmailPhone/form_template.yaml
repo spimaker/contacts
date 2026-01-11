@@ -16,6 +16,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
+  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
   layout_properties: {grid_position: 'ZURYSR,ATKEYT'}
   name: first_name_box
   properties:
@@ -43,7 +44,8 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'OWDFNR,PBLJWV'}
+- event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  layout_properties: {grid_position: 'OWDFNR,PBLJWV'}
   name: last_name_box
   properties:
     margin: ['1', '15', '1', '15']
@@ -70,7 +72,8 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'JNPAUV,ZYSZGL'}
+- event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  layout_properties: {grid_position: 'JNPAUV,ZYSZGL'}
   name: home_phone_box
   properties:
     margin: ['1', '15', '1', '15']
@@ -97,7 +100,8 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'DYRCDD,FKEAIX'}
+- event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  layout_properties: {grid_position: 'DYRCDD,FKEAIX'}
   name: mobile_box
   properties:
     margin: ['1', '15', '1', '15']
@@ -124,7 +128,8 @@ components:
       margin: ['1', null, '1', null]
       padding: [null, null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'FHDWTU,HCSFKB'}
+- event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  layout_properties: {grid_position: 'FHDWTU,HCSFKB'}
   name: home_email_box
   properties:
     margin: ['1', '15', '1', '15']
@@ -151,7 +156,8 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'HTFVQG,FTWPIN'}
+- event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  layout_properties: {grid_position: 'HTFVQG,FTWPIN'}
   name: home_city_box
   properties:
     margin: [null, '15', '1', '15']
@@ -192,19 +198,15 @@ components:
       margin: [null, null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: ',FARGLZ'}
-  name: save_button
-  properties: {role: outlined-button, text: Save}
-  type: Button
 - event_bindings: {click: search_button_click}
-  layout_properties: {grid_position: ',CTAAEU XYGSPQ,MGILNC'}
+  layout_properties: {grid_position: ',CTAAEU'}
   name: search_button
   properties: {role: outlined-button, text: '    Search    '}
   type: Button
-- event_bindings: {click: add_update_button_click}
-  layout_properties: {grid_position: ',CTAAEU LDQNDJ,YYRFXP'}
-  name: add_update_button
-  properties: {role: outlined-button, text: '   Add / Update  '}
+- event_bindings: {click: clear_button_click}
+  layout_properties: {grid_position: ',XUGQQX'}
+  name: clear_button
+  properties: {role: outlined-button, text: Clear}
   type: Button
 - layout_properties: {grid_position: ',QZPUEX'}
   name: label_15
@@ -218,17 +220,37 @@ components:
   name: label_17
   properties: {}
   type: Label
-- event_bindings: {click: clear_button_click}
-  layout_properties: {grid_position: 'CBWYHJ,ANJEUJ'}
-  name: clear_button
-  properties: {role: outlined-button, text: Clear}
+- layout_properties: {grid_position: ',OCEQBH'}
+  name: label_24
+  properties: {}
+  type: Label
+- event_bindings: {click: save_button_click}
+  layout_properties: {grid_position: 'VQTUHW,JCAPSX'}
+  name: save_button
+  properties: {role: outlined-button, text: Save, visible: false}
   type: Button
 - event_bindings: {click: delete_button_click}
-  layout_properties: {grid_position: 'XEQFAC,OUCDUM'}
+  layout_properties: {grid_position: 'VQTUHW,TAOYWN'}
   name: delete_button
   properties: {role: outlined-button, text: Delete}
   type: Button
-- layout_properties: {grid_position: 'TMDLLC,WMSWIW'}
+- layout_properties: {grid_position: 'VQTUHW,OXTJXF'}
+  name: label_19
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'VQTUHW,KVWESJ'}
+  name: label_18
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'VQTUHW,PAZQOH'}
+  name: label_20
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'VQTUHW,RSZTBW'}
+  name: label_25
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'TXUNMX,DFTRKX'}
   name: spacer_1
   properties: {height: 32}
   type: Spacer
