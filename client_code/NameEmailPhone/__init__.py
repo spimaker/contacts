@@ -98,6 +98,7 @@ class NameEmailPhone(NameEmailPhoneTemplate):
 
   def any_box_change(self, **event_args):
     """Triggered every time a user types in a box on the main form."""
+    self.save_button.visible = True
     print("DEBUG: any_box_change triggered!") 
     ButtonAction.handle_change(self)
 

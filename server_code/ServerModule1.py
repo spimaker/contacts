@@ -28,33 +28,28 @@ def search_for_record(criteria_dict=None, **kwargs):
 @anvil.server.callable
 def add_record(data_dict):
   """
-    Handles all business logic and security for creating a new record.
-    Calculates IDs and timestamps on the server side.
+    Creates a new contact.
+    Calculates the next person_id and returns the new row.
     """
-  # 1. Capture the exact moment of creation
-  data_dict['date_created'] = datetime.now()
+  # 1. Get the current highest person_id to increment it
+  # (Assuming you store person_id as a number)
+  all_contacts = app_tables.contacts.search()
+  max_id = 0
+  if len(all_contacts) > 0:
+    max_id = max([r['person_id'] or 0 for r in all_contacts])
 
-  # 2. Set the default contact type
-  data_dict['type'] = 'Contact'
+    # 2. Add the row with metadata
+  new_row = app_tables.contacts.add_row(
+    person_id=max_id + 1,
+    date_created=datetime.now(),
+    type='Contact', # Useful if you mix record types
+    **data_dict
+  )
 
-  # 3. Calculate IDs based on current database state
-  # We fetch only the columns we need to save memory
-  all_records = app_tables.contacts.search()
+  print(f"SERVER: Created record {new_row['person_id']}")
 
-  # Calculate Person ID (Highest + 5)
-  existing_ids = [r['person_id'] for r in all_records if r['person_id'] is not None]
-  data_dict['person_id'] = (max(existing_ids) + 5) if existing_ids else 5
-
-  # Calculate Sequence (Highest + 1)
-  existing_seqs = [r['sequence'] for r in all_records if r['sequence'] is not None]
-  data_dict['sequence'] = (max(existing_seqs) + 1) if existing_seqs else 1
-
-  # 4. Perform the write operation
-  new_row = app_tables.contacts.add_row(**data_dict)
-
-  # Return the new row so the UI can select it immediately
+  # 3. RETURN the row so the UI can 'auto-select' it
   return new_row
-
 
 
 #
