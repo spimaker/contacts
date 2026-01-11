@@ -17,15 +17,38 @@ class ButtonAction:
 
   @staticmethod
   def handle_save(form, config_key):
-    """Save changes and return to the main form."""
-    changes = form.handler.get_changed_data(form)
-    if changes and form.current_selected_record:
-      anvil.server.call('update_record', form.current_selected_record, changes)
-      Notification(f"{config_key.replace('_', ' ').title()} Updated").show()
+    """
+        Gathers changed data and calls the server to either 
+        add a new record or update an existing one.
+        """
+    # 1. Collect only the fields that were actually changed (or all if new)
+    changed_data = form.handler.get_changed_data(form, form.current_selected_record, config_key)
 
-    open_form('NameEmailPhone', 
-              record=form.current_selected_record, 
-              search_queries=form.last_search_queries)
+    if not changed_data:
+      # If nothing changed, just act like a cancel
+      open_form('NameEmailPhone', 
+                record=form.current_selected_record, 
+                search_queries=form.last_search_queries)
+      return
+
+    try:
+      if form.current_selected_record is None:
+        # NEW RECORD: IDs, type, and date_created handled by server
+        new_row = anvil.server.call('add_record', changed_data)
+        form.current_selected_record = new_row
+        print(f"DEBUG: Successfully created new record {new_row['person_id']}")
+      else:
+        # EXISTING RECORD: Only send the delta to the server
+        anvil.server.call('update_record', form.current_selected_record, changed_data)
+        print(f"DEBUG: Successfully updated record {form.current_selected_record['person_id']}")
+
+        # 3. Return to Main Form with the updated record and original search state
+      open_form('NameEmailPhone', 
+                record=form.current_selected_record, 
+                search_queries=form.last_search_queries)
+
+    except Exception as e:
+      anvil.alert(f"An error occurred while saving: {str(e)}")
 
   @staticmethod
   def handle_cancel(form):

@@ -1,7 +1,9 @@
 
 import anvil.tables as tables
+import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
+from datetime import datetime
 
 #
 # search for record
@@ -23,22 +25,52 @@ def search_for_record(criteria_dict=None, **kwargs):
 #
 # add record
 #
-
 @anvil.server.callable
 def add_record(data_dict):
-  #Adds a new row using a dictionary of fields.
-  return app_tables.contacts.add_row(**data_dict)
+  """
+    Handles all business logic and security for creating a new record.
+    Calculates IDs and timestamps on the server side.
+    """
+  # 1. Capture the exact moment of creation
+  data_dict['date_created'] = datetime.now()
+
+  # 2. Set the default contact type
+  data_dict['type'] = 'Contact'
+
+  # 3. Calculate IDs based on current database state
+  # We fetch only the columns we need to save memory
+  all_records = app_tables.contacts.search()
+
+  # Calculate Person ID (Highest + 5)
+  existing_ids = [r['person_id'] for r in all_records if r['person_id'] is not None]
+  data_dict['person_id'] = (max(existing_ids) + 5) if existing_ids else 5
+
+  # Calculate Sequence (Highest + 1)
+  existing_seqs = [r['sequence'] for r in all_records if r['sequence'] is not None]
+  data_dict['sequence'] = (max(existing_seqs) + 1) if existing_seqs else 1
+
+  # 4. Perform the write operation
+  new_row = app_tables.contacts.add_row(**data_dict)
+
+  # Return the new row so the UI can select it immediately
+  return new_row
+
+
+
 #
 # update record
 #
-
 @anvil.server.callable
 def update_record(record, data_dict):
-  #Updates an existing row with a dictionary of changes.
-  if record:
+  """
+    Updates an existing record. 
+    'record' should be the live row object from the Data Table.
+    """
+  if record is not None and record.exists():
     record.update(**data_dict)
-    return True
-  return False
+    return record
+
+
 #
 # search for record by term
 #

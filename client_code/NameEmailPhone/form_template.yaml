@@ -192,6 +192,10 @@ components:
       margin: [null, null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
+- layout_properties: {grid_position: ',FARGLZ'}
+  name: save_button
+  properties: {role: outlined-button, text: Save}
+  type: Button
 - event_bindings: {click: search_button_click}
   layout_properties: {grid_position: ',CTAAEU XYGSPQ,MGILNC'}
   name: search_button
@@ -201,16 +205,6 @@ components:
   layout_properties: {grid_position: ',CTAAEU LDQNDJ,YYRFXP'}
   name: add_update_button
   properties: {role: outlined-button, text: '   Add / Update  '}
-  type: Button
-- event_bindings: {click: clear_button_click}
-  layout_properties: {grid_position: ',YSKGYE KCDITO,SMGTPS'}
-  name: clear_button
-  properties: {role: outlined-button, text: Clear}
-  type: Button
-- event_bindings: {click: delete_button_click}
-  layout_properties: {grid_position: ',YSKGYE CHFRCD,XTNPSW'}
-  name: delete_button
-  properties: {role: outlined-button, text: Delete}
   type: Button
 - layout_properties: {grid_position: ',QZPUEX'}
   name: label_15
@@ -224,6 +218,16 @@ components:
   name: label_17
   properties: {}
   type: Label
+- event_bindings: {click: clear_button_click}
+  layout_properties: {grid_position: 'CBWYHJ,ANJEUJ'}
+  name: clear_button
+  properties: {role: outlined-button, text: Clear}
+  type: Button
+- event_bindings: {click: delete_button_click}
+  layout_properties: {grid_position: 'XEQFAC,OUCDUM'}
+  name: delete_button
+  properties: {role: outlined-button, text: Delete}
+  type: Button
 - layout_properties: {grid_position: 'TMDLLC,WMSWIW'}
   name: spacer_1
   properties: {height: 32}

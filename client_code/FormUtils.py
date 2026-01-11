@@ -46,26 +46,32 @@ class FieldHandler:
   #
   # get changed data
   #
-  def get_changed_data(self, form):
+  def get_changed_data(self, form, record, config_key):
+    field_list = FIELD_CONFIG.get(config_key, [])
     changes = {}
-    is_new = form.current_selected_record is None
 
-    if hasattr(form, 'boxes'):
-      print(f"DEBUG: Found {len(form.boxes)} boxes") # Is this 0?
-      for box in form.boxes:
-        # Print the state of every box to the console
-        print(f"DEBUG: Box Tag: {box.tag}, Color: {box.foreground}, Text: {box.text}")
+    # If record is None, we treat every box as a potential change
+    for field in field_list:
+      box = getattr(form, f"{field}_box", None)
+      if box:
+        # If new record, take anything not empty. 
+        # If existing, compare against DB value.
+        if record is None:
+          if box.text and str(box.text).strip():
+            changes[field] = box.text
+        else:
+          if self.format_and_compare(box, record[field]):
+            changes[field] = box.text
 
-        if (box.foreground == "red") or (is_new and box.text):
-          val = box.text
-          if any(k in box.tag.lower() for k in self.phone_keywords):
-            val = re.sub(r"\D", "", str(val))
-          changes[box.tag] = val
-    else:
-      print("DEBUG: form has no attribute 'boxes'")
+        # Always ensure full_name is updated if first/last names exist
+    first = changes.get('first_name') or (record['first_name'] if record else "")
+    last = changes.get('last_name') or (record['last_name'] if record else "")
+    if first or last:
+      changes['full_name'] = f"{first} {last}".strip()
 
-    print(f"DEBUG: Returning changes: {changes}")
     return changes
+
+    
   #
   # sync ui state
   #
