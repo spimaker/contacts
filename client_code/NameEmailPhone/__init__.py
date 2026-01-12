@@ -69,11 +69,12 @@ class NameEmailPhone(NameEmailPhoneTemplate):
 
     # 5. RESTORE RECORD SELECTION (Coming back from subforms)
     if self.current_selected_record:
-      print(f"LOG: Loading record ID: {self.current_selected_record.get('person_id', 'Unknown')}")
+      p_id = self.current_selected_record['person_id'] if self.current_selected_record else 'New'
+      print(f"LOG: Loading record ID: {p_id}")
       self.handler.load_fields(self, self.current_selected_record, 'main_search')
 
       # Summary and Labels
-      self.summary_box.text = self.current_selected_record.get('summary', '')
+      self.summary_box.text = self.current_selected_record['summary'] if self.current_selected_record else ''
       self.summary_box.visible = self.summary_label.visible = True
 
       # Show the action buttons
