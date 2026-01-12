@@ -4,7 +4,7 @@ import re
 FIELD_CONFIG = {
   'main_search': [
     'first_name', 'last_name', 'home_phone', 
-    'mobile', 'home_email', 'home_city'
+    'mobile', 'home_email', 'home_city', 'company'
   ],
   'home_address': [
     'home_address_1', 'home_address_2', 
@@ -91,6 +91,11 @@ class FieldHandler:
       # 3. Initial Load and UI Sync
     self.load_fields(form, record, config_key)
     self.sync_ui_state(form, record)
+
+    # 4. Remember the active record in the Passport
+    if config_key == 'main_search' and form.last_search_queries:
+      import ButtonAction as BA
+      BA.ButtonAction.handle_search(form)
   
     
     
