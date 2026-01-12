@@ -8,6 +8,40 @@ class ButtonAction:
     form.handler.sync_ui_state(form, form.current_selected_record)
 
   @staticmethod
+  def handle_search(form):
+    # This creates a dictionary like {'first_name': 'Marge'}
+    search_criteria = {box.tag: box.text for box in form.boxes if box.text}
+
+    # This calls the renamed server function
+    results = anvil.server.call('search_people', search_criteria)
+
+    # Display results
+    form.repeating_panel_1.items = results
+    form.last_search_queries = search_criteria
+
+  @staticmethod
+  def handle_clear(form):
+    for box in form.boxes:
+      box.text = ""
+      box.foreground = "black"
+    form.repeating_panel_1.items = []
+    if hasattr(form, 'save_button'):
+      form.save_button.visible = False
+  
+  @staticmethod
+  def handle_nav(form, destination_form_name):
+    from anvil import open_form
+    # Only navigate if we actually have a person selected
+    if hasattr(form, 'current_selected_record') and form.current_selected_record:
+      open_form(destination_form_name, 
+                record=form.current_selected_record,
+                search_queries=getattr(form, 'last_search_queries', {}))
+    else:
+      import anvil
+      anvil.alert("Please select a record from the list before navigating.")
+
+  
+  @staticmethod
   def handle_save(form, config_key):
     # 1. Grab changes
     changes = form.handler.get_changed_data(form, form.current_selected_record, config_key)

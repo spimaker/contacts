@@ -44,6 +44,24 @@ class FieldHandler:
     form.last_search_queries = search_queries or {} 
     form.boxes = []
 
+    # Wire the Navigation Buttons
+    nav_map = {
+      'home_address_button': 'HomeAddress',
+      'contacts_button': 'ContactInfo',
+      'work_address_button': 'WorkAddress',
+      'family_button': 'Family',
+      'summary_button': 'SummaryData'
+    }
+
+    for btn_name, target_form in nav_map.items():
+      btn = getattr(form, btn_name, None)
+      if btn:
+        # Helper to capture the specific target_form for this button
+        def make_click_handler(f, target):
+          return lambda **e: BA.handle_nav(f, target)
+
+        btn.set_event_handler('click', make_click_handler(form, target_form))
+    
     # 1. Wire the Fields (using the helper to avoid lambda traps)
     fields = FIELD_CONFIG.get(config_key, [])
     for field in fields:

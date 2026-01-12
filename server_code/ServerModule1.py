@@ -17,6 +17,17 @@ def search_for_record(criteria_dict=None, **kwargs):
   print(f"DEBUG SERVER: Found {len(results)} records")   # <--- ADD THIS
   return results
 
+@anvil.server.callable("search_people") # Changed name to match ButtonAction
+def search_people(criteria_dict):
+  search_criteria = {}
+  for k, v in criteria_dict.items():
+    if v and str(v).strip() != "":
+      search_criteria[k] = q.ilike(f"%{v}%")
+
+    # Using your actual table name: app_tables.contacts
+  return list(app_tables.contacts.search(**search_criteria))
+
+  
 @anvil.server.callable
 def add_record(data_dict):
   # Optimized ID calculation
