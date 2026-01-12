@@ -2,14 +2,80 @@ import anvil.server
 import re
 
 FIELD_CONFIG = {
-  'main_search': ['first_name', 'last_name', 'home_phone', 'mobile', 'home_email', 'home_city'],
-  # ... other configs stay the same
+  'main_search': [
+    'first_name', 'last_name', 'home_phone', 
+    'mobile', 'home_email', 'home_city'
+  ],
+  'home_address': [
+    'home_address_1', 'home_address_2', 
+    'home_city', 'home_state', 'home_postal_code', 
+    'home_country', 'home_phone'
+  ],
+  'contact_info': [
+    'home_phone', 'mobile', 'work_phone', 
+    'home_email', 'work_email', 'website', 'fax'
+  ],
+  'family': [
+    'spouse', 'partner', 'child_1', 'child_2', 
+    'child_3'
+  ],
+  'summary_data': [
+    'summary', 'info', 'tags', 'type', 'person_id', 
+    'company_id', 'sequence', 'date_created'
+  ],
+  'work_address': [
+    'company', 'work_address_1', 'work_address_2', 
+    'work_city', 'work_state', 'work_postal_code', 
+    'work_country', 'work_phone'
+  ]
 }
 
 class FieldHandler:
   def __init__(self):
     self.phone_keywords = ['phone', 'mobile', 'fax']
 
+  def wire_form(self, form, record, config_key, search_queries=None):
+    import ButtonAction
+    BA = ButtonAction.ButtonAction
+
+    form.handler = self
+    form.config_key = config_key
+    form.current_selected_record = record
+    form.last_search_queries = search_queries or {} 
+    form.boxes = []
+
+    # 1. Wire the Fields (using the helper to avoid lambda traps)
+    fields = FIELD_CONFIG.get(config_key, [])
+    for field in fields:
+      box = getattr(form, f"{field}_box", None)
+      if box:
+        box.tag = field 
+        form.boxes.append(box)
+
+        def make_change_handler(f):
+          return lambda **e: BA.handle_change(f)
+        def make_lost_focus_handler(f, k):
+          return lambda sender, **e: BA.handle_lost_focus(f, sender, k)
+
+        box.set_event_handler('change', make_change_handler(form))
+        box.set_event_handler('lost_focus', make_lost_focus_handler(form, config_key))
+
+        # 2. Wire the Subform "Button Trio"
+    if hasattr(form, 'save_button'):
+      form.save_button.set_event_handler('click', lambda **e: BA.handle_save(form, config_key))
+
+    if hasattr(form, 'reset_button'):
+      form.reset_button.set_event_handler('click', lambda **e: BA.handle_reset(form, config_key))
+
+    if hasattr(form, 'cancel_button'):
+      form.cancel_button.set_event_handler('click', lambda **e: BA.handle_cancel(form))
+
+      # 3. Initial Load and UI Sync
+    self.load_fields(form, record, config_key)
+    self.sync_ui_state(form, record)
+  
+    
+    
   def _get_db_val(self, record, field):
     """Single source of truth for safely getting DB values."""
     try:

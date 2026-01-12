@@ -51,7 +51,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'OPOFXJ,IRGABA'}
   name: home_address_1_box
   properties:
@@ -80,7 +80,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'IATLUM,MQYLXN'}
   name: home_address_2_box
   properties:
@@ -109,7 +109,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'BKQDLG,OSQVTL'}
   name: home_city_box
   properties:
@@ -138,7 +138,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'CVTSRD,LWFLNL'}
   name: home_state_box
   properties:
@@ -167,7 +167,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'PDUPCC,HTSVSS'}
   name: home_postal_code_box
   properties:
@@ -196,7 +196,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'IYHPZB,KWCLFD'}
   name: home_country_box
   properties:
@@ -225,7 +225,7 @@ components:
       padding: ['1', null, '1', null]
   type: Label
 - data_bindings: []
-  event_bindings: {change: any_box_change, lost_focus: generic_lost_focus}
+  event_bindings: {}
   layout_properties: {grid_position: 'ECAYZU,VKISIX'}
   name: home_phone_box
   properties:
@@ -239,17 +239,17 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- event_bindings: {click: save_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'OUMRTJ,WLWBUE'}
   name: save_button
   properties: {enabled: true, role: outlined-button, text: Save & Return, visible: false}
   type: Button
-- event_bindings: {click: reset_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'OUMRTJ,FUYRMU'}
   name: reset_button
   properties: {role: outlined-button, text: Reset}
   type: Button
-- event_bindings: {click: cancel_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'OUMRTJ,FKONQW'}
   name: cancel_button
   properties: {role: outlined-button, text: Cancel}

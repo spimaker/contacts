@@ -198,12 +198,12 @@ components:
       margin: [null, null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- event_bindings: {click: search_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: ',CTAAEU'}
   name: search_button
   properties: {role: outlined-button, text: '    Search    '}
   type: Button
-- event_bindings: {click: clear_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: ',XUGQQX'}
   name: clear_button
   properties: {role: outlined-button, text: Clear}
@@ -224,12 +224,12 @@ components:
   name: label_24
   properties: {}
   type: Label
-- event_bindings: {click: save_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'VQTUHW,JCAPSX'}
   name: save_button
   properties: {role: outlined-button, text: Save, visible: false}
   type: Button
-- event_bindings: {click: delete_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'VQTUHW,TAOYWN'}
   name: delete_button
   properties: {role: outlined-button, text: Delete}
@@ -254,27 +254,27 @@ components:
   name: spacer_1
   properties: {height: 32}
   type: Spacer
-- event_bindings: {click: home_address_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'QKCULC,WWDNTO QMQLJE,XRPLXF'}
   name: home_address_button
   properties: {role: outlined-button, text: Home Address}
   type: Button
-- event_bindings: {click: contacts_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'QKCULC,WWDNTO KMCYAS,NGJLOR'}
   name: contacts_button
   properties: {role: outlined-button, text: '    Contacts    '}
   type: Button
-- event_bindings: {click: work_address_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'QKCULC,XKNNUY'}
   name: work_address_button
   properties: {role: outlined-button, text: Work Address}
   type: Button
-- event_bindings: {click: family_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'QKCULC,YUYBGN HSJLVQ,CWWODS'}
   name: family_button
   properties: {role: outlined-button, text: '      Family      '}
   type: Button
-- event_bindings: {click: summary_button_click}
+- event_bindings: {}
   layout_properties: {grid_position: 'QKCULC,YUYBGN WWFPNS,CDRRNX'}
   name: summary_button
   properties: {role: outlined-button, text: Summary & ID}
