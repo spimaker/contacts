@@ -7,13 +7,17 @@ class NameEmailPhone(NameEmailPhoneTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
 
-    # 1. Wire the form
-    FieldHandler().wire_form(self, self.item, 'main_search', 
-                             search_queries=properties.get('search_queries'))
+    # Grab the passenger and the bags from the properties
+    passenger = properties.get('record')
+    bags = properties.get('search_queries')
 
-    # 2. Simple Button Mapping
+    # Hand them to the handler
+    FieldHandler().wire_form(self, passenger, 'main_search', search_queries=bags)
+
+    # Connect the buttons to the Brain (BA)
     self.search_button.set_event_handler('click', lambda **e: BA.handle_search(self))
     self.clear_button.set_event_handler('click', lambda **e: BA.handle_clear(self))
+    self.delete_button.set_event_handler('click', lambda **e: BA.handle_delete(self))
 
   def display_record(self, record, checkbox):
     """Called by ItemTemplates to load a selected person."""

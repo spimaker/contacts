@@ -1,3 +1,4 @@
+import anvil
 import anvil.server
 import re
 
@@ -92,11 +93,26 @@ class FieldHandler:
     self.load_fields(form, record, config_key)
     self.sync_ui_state(form, record)
 
-    # 4. Remember the active record in the Passport
-    if config_key == 'main_search' and form.last_search_queries:
-      import ButtonAction as BA
-      BA.ButtonAction.handle_search(form)
-  
+    # 4. Handle the "Passport" on return to Search Form
+    if config_key == 'main_search':
+      # Load the Passenger (Record)
+      if record:
+        self.load_fields(form, record, config_key)
+
+        # Unpack the Bags (Search Terms)
+      if search_queries:
+        for field, value in search_queries.items():
+          box = getattr(form, f"{field}_box", None)
+          if box:
+            box.text = value
+
+    # If search queries were passed back, put the text back in the boxes 
+    # BUT DO NOT trigger the server call automatically.
+    if search_queries:
+      for field, value in search_queries.items():
+        box = getattr(form, f"{field}_box", None)
+        if box:
+          box.text = value
     
     
   def _get_db_val(self, record, field):

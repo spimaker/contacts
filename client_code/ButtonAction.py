@@ -30,43 +30,49 @@ class ButtonAction:
   
   @staticmethod
   def handle_nav(form, destination_form_name):
-    from anvil import open_form
     # Only navigate if we actually have a person selected
     if hasattr(form, 'current_selected_record') and form.current_selected_record:
       open_form(destination_form_name, 
                 record=form.current_selected_record,
                 search_queries=getattr(form, 'last_search_queries', {}))
     else:
-      import anvil
       anvil.alert("Please select a record from the list before navigating.")
-
   
   @staticmethod
   def handle_save(form, config_key):
-    # 1. Grab changes
-    changes = form.handler.get_changed_data(form, form.current_selected_record, config_key)
-
-    # 2. Early exit if nothing to do
-    if not changes:
-      open_form('NameEmailPhone', record=form.current_selected_record, search_queries=form.last_search_queries)
-      return
+    queries = getattr(form, 'last_search_queries', None)
+    record = form.current_selected_record
+    changes = form.handler.get_changed_data(form, record, config_key)
 
     try:
-      # 3. Decide: Add or Update
-      if form.current_selected_record is None:
-        new_rec = anvil.server.call('add_record', changes)
-        form.current_selected_record = new_rec
-      else:
-        updated_rec = anvil.server.call('update_record', form.current_selected_record, changes)
-        form.current_selected_record = updated_rec
+      if changes and record:
+        record = anvil.server.call('update_record', record, changes)
 
-        # 4. Refresh page (Happens for both paths)
+        # Use the global open_form we imported at the top
       open_form('NameEmailPhone', 
-                record=form.current_selected_record, 
-                search_queries=form.last_search_queries)
-
+                record=record, 
+                search_queries=queries)
     except Exception as e:
       anvil.alert(f"Save failed: {str(e)}")
+
+  @staticmethod
+  def handle_delete(form):
+    record = getattr(form, 'current_selected_record', None)
+    if not record:
+      anvil.alert("No record selected to delete.")
+      return
+
+    # 1. Ask for confirmation
+    if anvil.confirm("Are you sure you want to delete this record?"):
+      try:
+        # 2. Call the server
+        anvil.server.call('delete_record', record)
+
+        # 3. Clear the UI
+        ButtonAction.handle_clear(form)
+        anvil.alert("Record deleted.")
+      except Exception as e:
+        anvil.alert(f"Delete failed: {str(e)}")
 
   @staticmethod
   def handle_cancel(form):
