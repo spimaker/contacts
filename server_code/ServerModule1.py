@@ -39,30 +39,23 @@ def get_all_exact_matches(first, last):
   
 @anvil.server.callable
 def add_record(data_dict):
-  # Optimized ID calculation
-  all_contacts = app_tables.contacts.search()
-  max_id = max([r['person_id'] or 0 for r in all_contacts]) if len(all_contacts) > 0 else 0
-
+  # 1. Create the brand new row
   new_row = app_tables.contacts.add_row(
-    person_id=max_id + 5, # Using +5 as per your previous logic
     date_created=datetime.now(),
     type='Contact',
     **data_dict
   )
+
+  # 2. YOU MUST RETURN THIS
+  # This allows ButtonAction to know the ID of the new person
   return new_row
 
 @anvil.server.callable
 def update_record(record, data_dict):
-  """
-    Updates an existing record. 
-    Using a try-block is the safest way to handle LiveObjectProxies on the server.
-    """
-  try:
-    if record:
-      record.update(**data_dict)
-      return record
-  except Exception as e:
-    raise Exception(f"Server Update Failed: {str(e)}")
+  # This only updates the specific record passed in
+  if record and data_dict:
+    record.update(**data_dict)
+  return record
 
 @anvil.server.callable
 def delete_record(record):

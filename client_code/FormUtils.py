@@ -113,7 +113,13 @@ class FieldHandler:
         box = getattr(form, f"{field}_box", None)
         if box:
           box.text = value
-    
+
+  def toggle_save_button(self, form, visible):
+    """Manually show or hide the save/undo buttons."""
+    if hasattr(form, 'save_button'):
+      form.save_button.visible = visible
+    if hasattr(form, 'undo_button'):
+      form.undo_button.visible = visible
     
   def _get_db_val(self, record, field):
     """Single source of truth for safely getting DB values."""

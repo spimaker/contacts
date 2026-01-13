@@ -19,6 +19,10 @@ class NameEmailPhone(NameEmailPhoneTemplate):
     self.clear_button.set_event_handler('click', lambda **e: BA.handle_clear(self))
     self.delete_button.set_event_handler('click', lambda **e: BA.handle_delete(self))
 
+    if self.current_selected_record is None and bags:
+    # We arrived here to "Add New", so show the Save button immediately
+      self.handler.toggle_save_button(self, True)
+
   def display_record(self, record, checkbox):
     """Called by ItemTemplates to load a selected person."""
     if checkbox.checked:

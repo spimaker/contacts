@@ -40,50 +40,60 @@ class ButtonAction:
   
   @staticmethod
   def handle_save(form, config_key):
-    queries = getattr(form, 'last_search_queries', {})
+    # 1. Capture the "Bags" (Search Queries) and "Passenger" (Record)
+    queries = {box.tag: box.text for box in form.boxes if box.text}
     record = getattr(form, 'current_selected_record', None)
     changes = form.handler.get_changed_data(form, record, config_key)
 
+    # 2. Exit early if nothing changed
     if not changes and record:
       open_form('NameEmailPhone', record=record, search_queries=queries)
       return
 
     try:
-      # --- PATH A: UPDATE ---
+      # --- PATH A: UPDATE EXISTING ---
       if record is not None:
         record = anvil.server.call('update_record', record, changes)
-        anvil.notify(message="Changes saved", title="Updated")
+        anvil.notify(message="Changes saved successfully", title="Updated")
 
-      # --- PATH B: NEW RECORD (With Duplicate Intervention) ---
+      # --- PATH B: NEW RECORD (Includes Duplicate Check) ---
       else:
-        fname = (changes.get('first_name') or getattr(form, 'first_name_box', {}).text or "").strip()
-        lname = (changes.get('last_name') or getattr(form, 'last_name_box', {}).text or "").strip()
+        fname = (changes.get('first_name') or queries.get('first_name', '')).strip()
+        lname = (changes.get('last_name') or queries.get('last_name', '')).strip()
 
-        if fname and lname:
+        # Check if the list on the form already has items (meaning we already warned the user)
+        panel_has_items = len(getattr(form.repeating_panel_1, 'items', []) or []) > 0
+
+        if fname and lname and not panel_has_items:
+          # Check for duplicates on the server
           duplicates = anvil.server.call('get_all_exact_matches', fname, lname)
 
           if duplicates:
-            # INTERVENTION: Go back to search and SHOW the duplicates
-            # We don't save yet. We let the user look at the list.
+            # INTERVENTION: Redirect to search form to show the clones
             open_form('NameEmailPhone', record=None, search_queries=queries)
+            new_form = anvil.get_open_form()
+            new_form.repeating_panel_1.items = duplicates
 
-            # Use the active form to show the duplicates in the panel
-            current_form = anvil.get_open_form()
-            current_form.repeating_panel_1.items = duplicates
+            # Force Save button to stay visible for the "Force Save" option
+            new_form.handler.toggle_save_button(new_form, True)
 
             anvil.alert(f"DUPLICATE RECORDS FOUND: {len(duplicates)} matching '{fname} {lname}'. "
-                        "Select one from the list below, or click 'Save' again to force a new record.")
-            return 
+                        "Select one from the list, or click 'Save' again to create a new record anyway.")
+            return # Stop here! Wait for user's next move.
 
-        # If no duplicates OR the user clicks save again with the boxes already filled:
+        # --- THE ACTUAL SAVE ---
+        # This part is reached ONLY if:
+        # 1. No duplicates were found OR
+        # 2. The user clicked Save again while duplicates were already showing.
         record = anvil.server.call('add_record', changes)
         anvil.alert(f"New record created for {fname} {lname}.")
 
+      # 3. RETURN TRIP: Landing back on the form with the new/updated record
       open_form('NameEmailPhone', record=record, search_queries=queries)
 
     except Exception as e:
       anvil.alert(f"Save failed: {str(e)}")
-
+      
       
   
   @staticmethod
