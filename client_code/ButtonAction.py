@@ -9,6 +9,7 @@ class ButtonAction:
 
   @staticmethod
   def handle_search(form):
+    
     # This creates a dictionary like {'first_name': 'Marge'}
     search_criteria = {box.tag: box.text for box in form.boxes if box.text}
 
@@ -36,6 +37,7 @@ class ButtonAction:
     # This forces the app to forget the previous "John Smith" search entirely
     from anvil import open_form
     open_form('NameEmailPhone', record=None, search_queries={})
+
   
   @staticmethod
   def handle_nav(form, destination_form_name):

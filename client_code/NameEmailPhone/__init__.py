@@ -6,6 +6,7 @@ import anvil.server
 class NameEmailPhone(NameEmailPhoneTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
+    
 
     # Grab the passenger and the bags from the properties
     passenger = properties.get('record')
