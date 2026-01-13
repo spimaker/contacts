@@ -40,21 +40,47 @@ class ButtonAction:
   
   @staticmethod
   def handle_save(form, config_key):
-    queries = getattr(form, 'last_search_queries', None)
+    queries = getattr(form, 'last_search_queries', {})
     record = form.current_selected_record
     changes = form.handler.get_changed_data(form, record, config_key)
 
+    if not changes: return
+
     try:
-      if changes and record:
+      # PATH A: We are updating an existing person
+      if record is not None:
         record = anvil.server.call('update_record', record, changes)
 
-        # Use the global open_form we imported at the top
-      open_form('NameEmailPhone', 
-                record=record, 
-                search_queries=queries)
+        # PATH B: We are adding a NEW person
+      else:
+        # 1. Check for "John Smith" duplicates first
+        # We grab name info from the changes or the boxes
+        fname = changes.get('first_name') or getattr(form.first_name_box, 'text', '')
+        lname = changes.get('last_name') or getattr(form.last_name_box, 'text', '')
+
+        if fname and lname:
+          existing = anvil.server.call('search_people', {'first_name': fname, 'last_name': lname})
+
+          if existing:
+            # Duplicate found! Let the user decide.
+            msg = f"Found {len(existing)} records for {fname} {lname}. Use existing instead of creating new?"
+            if anvil.confirm(msg):
+              # Use the first match found
+              record = existing[0]
+              # Sync the UI to this existing person
+              form.handler.load_fields(form, record, config_key)
+              anvil.alert(f"Switched to existing record for {fname} {lname}.")
+              return 
+
+            # 2. If no duplicate or user wants a new one, Add it
+        record = anvil.server.call('add_record', changes)
+        anvil.alert("New record created successfully.")
+
+        # Return trip with the record (Passenger) and search terms (Bags)
+      open_form('NameEmailPhone', record=record, search_queries=queries)
+
     except Exception as e:
       anvil.alert(f"Save failed: {str(e)}")
-
   @staticmethod
   def handle_delete(form):
     record = getattr(form, 'current_selected_record', None)
