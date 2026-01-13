@@ -8,13 +8,6 @@ components:
       padding: ['1', '15', '1', 15]
     text: First Name
   type: Label
-- layout_properties: {grid_position: 'GATLWY,CGPPPW'}
-  name: label_2
-  properties:
-    spacing:
-      margin: ['1', null, '1', null]
-      padding: ['1', null, '1', null]
-  type: Label
 - data_bindings: []
   event_bindings: {}
   layout_properties: {grid_position: 'ZURYSR,ATKEYT'}
@@ -29,7 +22,7 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, 2.91943359375, null]
   type: Label
-- layout_properties: {grid_position: 'ECKYDI,NUBLJS'}
+- layout_properties: {grid_position: 'ZUYQSN,IXSNSZ'}
   name: last_name_label
   properties:
     spacing:
@@ -37,29 +30,9 @@ components:
       padding: ['1', '15', '1', '15']
     text: Last Name
   type: Label
-- layout_properties: {grid_position: 'ECKYDI,GYXSJF'}
-  name: label_7
-  properties:
-    spacing:
-      margin: ['1', null, '1', null]
-      padding: ['1', null, '1', null]
-  type: Label
 - event_bindings: {}
-  layout_properties: {grid_position: 'OWDFNR,PBLJWV JALYHG,TJOCZY'}
+  layout_properties: {grid_position: 'OWDFNR,PBLJWV'}
   name: last_name_box
-  properties:
-    margin: ['1', '15', '1', '15']
-  type: TextBox
-- layout_properties: {grid_position: 'OWDFNR,PBLJWV LRCWDZ,CYUYDV'}
-  name: label_26
-  properties:
-    spacing:
-      margin: ['1', null, '1', null]
-      padding: ['1', '15', '1', '15']
-    text: Company
-  type: Label
-- layout_properties: {grid_position: 'OWDFNR,PBLJWV VCGAHW,ZVMLEN'}
-  name: company_box
   properties:
     margin: ['1', '15', '1', '15']
   type: TextBox
@@ -70,20 +43,30 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'ENWRDT,NNVQVJ'}
+- layout_properties: {grid_position: 'HFQCHV,LZODBP'}
+  name: label_26
+  properties:
+    spacing:
+      margin: ['1', null, '1', null]
+      padding: ['1', '15', '1', '15']
+    text: Company
+  type: Label
+- layout_properties: {grid_position: 'XKYGXG,LWXSMJ'}
+  name: company_box
+  properties:
+    margin: ['1', '15', '1', '15']
+  type: TextBox
+- layout_properties: {grid_position: 'XKYGXG,HYCJRN'}
+  name: label_2
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'SHCXFN,CLSKXM'}
   name: home_phone_label
   properties:
     spacing:
       margin: ['1', null, '1', null]
       padding: ['1', '15', '1', '15']
     text: 'Home Phone:'
-  type: Label
-- layout_properties: {grid_position: 'ENWRDT,CBCQPV'}
-  name: label_8
-  properties:
-    spacing:
-      margin: ['1', null, '1', null]
-      padding: ['1', null, '1', null]
   type: Label
 - event_bindings: {}
   layout_properties: {grid_position: 'JNPAUV,ZYSZGL'}
@@ -98,20 +81,13 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'FVPDAW,WAUIUQ'}
+- layout_properties: {grid_position: 'MXVCVT,TTNMQC'}
   name: mobile_label
   properties:
     spacing:
       margin: ['1', null, '1', null]
       padding: ['1', '15', '1', '15']
     text: 'Mobile:'
-  type: Label
-- layout_properties: {grid_position: 'FVPDAW,RCVVQA'}
-  name: label_9
-  properties:
-    spacing:
-      margin: ['1', null, '1', null]
-      padding: ['1', null, '1', null]
   type: Label
 - event_bindings: {}
   layout_properties: {grid_position: 'DYRCDD,FKEAIX'}
@@ -126,20 +102,13 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'BALXLS,FUIYHF'}
+- layout_properties: {grid_position: 'WPBIXV,RYUDPF'}
   name: home_email_label
   properties:
     spacing:
       margin: ['1', null, '1', null]
       padding: ['1', '15', '1', '15']
     text: 'Home Email:'
-  type: Label
-- layout_properties: {grid_position: 'BALXLS,RRLKGY'}
-  name: label_10
-  properties:
-    spacing:
-      margin: ['1', null, '1', null]
-      padding: [null, null, '1', null]
   type: Label
 - event_bindings: {}
   layout_properties: {grid_position: 'FHDWTU,HCSFKB'}
@@ -154,20 +123,13 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'CZTXRN,KXJCIH'}
+- layout_properties: {grid_position: 'DFPAVO,NAOEJR'}
   name: home_city_label
   properties:
     spacing:
       margin: ['1', null, '1', null]
       padding: ['1', '15', '1', '15']
     text: 'Home City:'
-  type: Label
-- layout_properties: {grid_position: 'CZTXRN,UMVMLX'}
-  name: label_11
-  properties:
-    spacing:
-      margin: ['1', null, '1', null]
-      padding: ['1', null, '1', null]
   type: Label
 - event_bindings: {}
   layout_properties: {grid_position: 'HTFVQG,FTWPIN'}
@@ -182,7 +144,7 @@ components:
       margin: ['1', null, '1', null]
       padding: ['1', null, '1', null]
   type: Label
-- layout_properties: {grid_position: 'GYQVTA,TKQCTT'}
+- layout_properties: {grid_position: 'PMAKRA,NAYPHT'}
   name: summary_label
   properties:
     spacing:
@@ -190,13 +152,6 @@ components:
       padding: ['1', '15', '1', '15']
     text: 'Summary:'
     visible: false
-  type: Label
-- layout_properties: {grid_position: 'GYQVTA,USNHQJ'}
-  name: label_13
-  properties:
-    spacing:
-      margin: ['1', null, '1', null]
-      padding: [null, null, '1', null]
   type: Label
 - layout_properties: {grid_position: 'SADAJP,DNOIFJ'}
   name: summary_box
