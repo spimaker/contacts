@@ -140,3 +140,50 @@ def dematch_and_delete(survivor_pid, updated_data, duplicate_pid):
     return True
 
   return False
+
+@anvil.server.callable
+def trigger_resequencing():
+  # This server function is allowed to launch background tasks
+  anvil.server.launch_background_task('resequence_all_records_task')
+  return "Background task started from the server."
+
+@anvil.server.background_task
+def resequence_all_records_task():
+  print("Background Task: Starting re-sequencing...")
+
+  # 1. Grab all records
+  all_records = app_tables.contacts.search(tables.order_by("person_id", ascending=True))
+  counter = 1000
+  with tables.batch_update:
+    for row in all_records:
+      row['sequence'] = counter
+      counter += 1
+  print("Background Task Complete!")
+
+@anvil.server.callable
+def repair_sequence_step(start_index, current_seq):
+  # Get the search results directly
+  all_records = app_tables.contacts.search(tables.order_by("person_id", ascending=True))
+
+  processed_count = 0
+  records_to_process = 50
+
+  # NO batch_update context here - it's likely part of the conflict
+  for i, row in enumerate(all_records):
+    if i < start_index:
+      continue
+
+      # USE .update() instead of square brackets
+      # This is the "Safe Mode" for Anvil database writes
+    row.update(sequence=current_seq)
+
+    current_seq += 1
+    processed_count += 1
+
+    if processed_count >= records_to_process:
+      break
+
+  if processed_count == 0:
+    return None 
+
+  return {"next_index": start_index + processed_count, "next_sequence": current_seq}

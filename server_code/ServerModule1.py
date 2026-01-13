@@ -3,6 +3,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
 from datetime import datetime
+import pytz # This library handles timezone logic
 
 @anvil.server.callable
 def search_for_record(criteria_dict=None, **kwargs):
@@ -11,21 +12,28 @@ def search_for_record(criteria_dict=None, **kwargs):
   for k, v in data.items():
     if v and str(v).strip() != "":
       search_criteria[k] = q.ilike(f"%{v}%")
-  #return list(app_tables.contacts.search(**search_criteria))
-  print(f"DEBUG SERVER: Searching with {search_criteria}") # <--- ADD THIS
-  results = list(app_tables.contacts.search(**search_criteria))
-  print(f"DEBUG SERVER: Found {len(results)} records")   # <--- ADD THIS
+
+  print(f"DEBUG SERVER: Searching with {search_criteria}") 
+  # ADDED: tables.order_by here
+  results = list(app_tables.contacts.search(
+    tables.order_by("sequence", ascending=False), 
+    **search_criteria
+  ))
+  print(f"DEBUG SERVER: Found {len(results)} records")   
   return results
 
-@anvil.server.callable("search_people") # Changed name to match ButtonAction
+@anvil.server.callable("search_people")
 def search_people(criteria_dict):
   search_criteria = {}
   for k, v in criteria_dict.items():
     if v and str(v).strip() != "":
       search_criteria[k] = q.ilike(f"%{v}%")
 
-    # Using your actual table name: app_tables.contacts
-  return list(app_tables.contacts.search(**search_criteria))
+    # ADDED: tables.order_by here
+  return list(app_tables.contacts.search(
+    tables.order_by("sequence", ascending=False), 
+    **search_criteria
+  ))
 
 @anvil.server.callable
 def get_all_exact_matches(first, last):
@@ -39,15 +47,24 @@ def get_all_exact_matches(first, last):
   
 @anvil.server.callable
 def add_record(data_dict):
-  # 1. Create the brand new row
+  # 1. Set up the Pacific Timezone
+  pacific_tz = pytz.timezone('US/Pacific')
+  now_pacific = datetime.now(pacific_tz)
+
+  # 2. Find the highest current sequence number
+  latest_rows = app_tables.contacts.search(
+    tables.order_by("sequence", ascending=False)
+  )
+  last_record = latest_rows[0] if len(latest_rows) > 0 else None
+  next_seq = (last_record['sequence'] + 1) if last_record and last_record['sequence'] else 1000
+
+  # 3. Create the row with the localized timestamp
   new_row = app_tables.contacts.add_row(
-    date_created=datetime.now(),
+    date_created=now_pacific, # Now accurately Pacific Time
+    sequence=next_seq,
     type='Contact',
     **data_dict
   )
-
-  # 2. YOU MUST RETURN THIS
-  # This allows ButtonAction to know the ID of the new person
   return new_row
 
 @anvil.server.callable

@@ -4,11 +4,12 @@ from ..FormUtils import FieldHandler
 class ContactInfo(ContactInfoTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
-
-    # Wire everything up in one shot
+  
+    # 1. Grab the passenger (record)
+    record_to_show = properties.get('record')
+  
+    # 2. Wire the form with the HOME_ADDRESS config
     FieldHandler().wire_form(
-      self, 
-      properties.get('record'), 
-      'contact_info', 
+      self, record_to_show, 'contact_info',  
       search_queries=properties.get('search_queries')
-    )
+  )

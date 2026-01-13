@@ -21,12 +21,21 @@ class ButtonAction:
 
   @staticmethod
   def handle_clear(form):
+    # 1. Wipe the visual boxes (Optional, as open_form will reset the UI)
     for box in form.boxes:
       box.text = ""
       box.foreground = "black"
+
+    # 2. Clear the duplicates list
     form.repeating_panel_1.items = []
-    if hasattr(form, 'save_button'):
-      form.save_button.visible = False
+
+    # 3. CRITICAL: Reset the internal Passenger
+    form.current_selected_record = None
+
+    # 4. CRITICAL: Re-open the form with EMPTY Bags
+    # This forces the app to forget the previous "John Smith" search entirely
+    from anvil import open_form
+    open_form('NameEmailPhone', record=None, search_queries={})
   
   @staticmethod
   def handle_nav(form, destination_form_name):
@@ -54,7 +63,8 @@ class ButtonAction:
       # --- PATH A: UPDATE EXISTING ---
       if record is not None:
         record = anvil.server.call('update_record', record, changes)
-        anvil.notify(message="Changes saved successfully", title="Updated")
+        # Use the direct 'notify' call instead of 'anvil.notify'
+        anvil.alert(message="Changes saved successfully", title="Updated")
 
       # --- PATH B: NEW RECORD (Includes Duplicate Check) ---
       else:
