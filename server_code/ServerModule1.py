@@ -27,6 +27,15 @@ def search_people(criteria_dict):
     # Using your actual table name: app_tables.contacts
   return list(app_tables.contacts.search(**search_criteria))
 
+@anvil.server.callable
+def get_all_exact_matches(first, last):
+  """Returns a list of all records matching these exact names.
+     Safe even if there are 0, 1, or 100 matches."""
+  return list(app_tables.contacts.search(
+    first_name=q.ilike(first), 
+    last_name=q.ilike(last)
+  ))
+
   
 @anvil.server.callable
 def add_record(data_dict):

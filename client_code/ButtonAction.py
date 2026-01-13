@@ -41,46 +41,51 @@ class ButtonAction:
   @staticmethod
   def handle_save(form, config_key):
     queries = getattr(form, 'last_search_queries', {})
-    record = form.current_selected_record
+    record = getattr(form, 'current_selected_record', None)
     changes = form.handler.get_changed_data(form, record, config_key)
 
-    if not changes: return
+    if not changes and record:
+      open_form('NameEmailPhone', record=record, search_queries=queries)
+      return
 
     try:
-      # PATH A: We are updating an existing person
+      # --- PATH A: UPDATE ---
       if record is not None:
         record = anvil.server.call('update_record', record, changes)
+        anvil.notify(message="Changes saved", title="Updated")
 
-        # PATH B: We are adding a NEW person
+      # --- PATH B: NEW RECORD (With Duplicate Intervention) ---
       else:
-        # 1. Check for "John Smith" duplicates first
-        # We grab name info from the changes or the boxes
-        fname = changes.get('first_name') or getattr(form.first_name_box, 'text', '')
-        lname = changes.get('last_name') or getattr(form.last_name_box, 'text', '')
+        fname = (changes.get('first_name') or getattr(form, 'first_name_box', {}).text or "").strip()
+        lname = (changes.get('last_name') or getattr(form, 'last_name_box', {}).text or "").strip()
 
         if fname and lname:
-          existing = anvil.server.call('search_people', {'first_name': fname, 'last_name': lname})
+          duplicates = anvil.server.call('get_all_exact_matches', fname, lname)
 
-          if existing:
-            # Duplicate found! Let the user decide.
-            msg = f"Found {len(existing)} records for {fname} {lname}. Use existing instead of creating new?"
-            if anvil.confirm(msg):
-              # Use the first match found
-              record = existing[0]
-              # Sync the UI to this existing person
-              form.handler.load_fields(form, record, config_key)
-              anvil.alert(f"Switched to existing record for {fname} {lname}.")
-              return 
+          if duplicates:
+            # INTERVENTION: Go back to search and SHOW the duplicates
+            # We don't save yet. We let the user look at the list.
+            open_form('NameEmailPhone', record=None, search_queries=queries)
 
-            # 2. If no duplicate or user wants a new one, Add it
+            # Use the active form to show the duplicates in the panel
+            current_form = anvil.get_open_form()
+            current_form.repeating_panel_1.items = duplicates
+
+            anvil.alert(f"DUPLICATE RECORDS FOUND: {len(duplicates)} matching '{fname} {lname}'. "
+                        "Select one from the list below, or click 'Save' again to force a new record.")
+            return 
+
+        # If no duplicates OR the user clicks save again with the boxes already filled:
         record = anvil.server.call('add_record', changes)
-        anvil.alert("New record created successfully.")
+        anvil.alert(f"New record created for {fname} {lname}.")
 
-        # Return trip with the record (Passenger) and search terms (Bags)
       open_form('NameEmailPhone', record=record, search_queries=queries)
 
     except Exception as e:
       anvil.alert(f"Save failed: {str(e)}")
+
+      
+  
   @staticmethod
   def handle_delete(form):
     record = getattr(form, 'current_selected_record', None)
