@@ -56,6 +56,13 @@ class ButtonAction:
     record = getattr(form, 'current_selected_record', None)
     changes = form.handler.get_changed_data(form, record, config_key)
 
+    # We only update full_name_calc if first_name or last_name are being changed
+    if 'first_name' in changes or 'last_name' in changes:
+      # Pull from 'changes' first, fall back to the existing 'record' data if not changing both
+      f = changes.get('first_name', record['first_name'] if record else '').strip()
+      l = changes.get('last_name', record['last_name'] if record else '').strip()
+      changes['full_name_calc'] = f"{f} {l}".strip()
+
     # 2. Exit early if nothing changed
     if not changes and record:
       open_form('NameEmailPhone', record=record, search_queries=queries)

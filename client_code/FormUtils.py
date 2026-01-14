@@ -22,7 +22,7 @@ FIELD_CONFIG = {
   ],
   'summary_data': [
     'summary', 'info', 'tags', 'type', 'person_id', 
-    'company_id', 'sequence', 'date_created'
+    'company_id', 'sequence', 'date_created', 'full_name_calc'
   ],
   'work_address': [
     'company', 'work_address_1', 'work_address_2', 
