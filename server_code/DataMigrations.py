@@ -5,6 +5,23 @@ import anvil.server
 import re
 import datetime
 
+@anvil.server.callable
+def search_for_record(criteria_dict=None, **kwargs):
+  data = criteria_dict if criteria_dict else kwargs
+  search_criteria = {}
+  for k, v in data.items():
+    if v and str(v).strip() != "":
+      search_criteria[k] = q.ilike(f"%{v}%")
+
+  print(f"DEBUG SERVER: Searching with {search_criteria}") 
+  # ADDED: tables.order_by here
+  results = list(app_tables.contacts.search(
+    tables.order_by("sequence", ascending=False), 
+    **search_criteria
+  ))
+  print(f"DEBUG SERVER: Found {len(results)} records")   
+  return results
+
 @anvil.tables.in_transaction
 def _perform_single_merge(master, dup, updates):
   if updates:
