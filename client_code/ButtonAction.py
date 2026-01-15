@@ -138,10 +138,7 @@ class ButtonAction:
   def handle_cancel(form):
     open_form('NameEmailPhone', record=form.current_selected_record, search_queries=form.last_search_queries)
 
-  @staticmethod
-  def handle_change(form):
-    """Called by any_box_change in the Form."""
-    form.handler.sync_ui_state(form, form.current_selected_record)
+  
 
   @staticmethod
   def handle_lost_focus(form, sender, config_key):
