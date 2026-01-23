@@ -13,7 +13,7 @@ FIELD_CONFIG = {
     'home_country', 'home_phone'
   ],
   'contact_info': [
-    'home_phone', 'mobile', 'work_phone', 
+    'home_phone', 'mobile', 'workx_phone', 
     'home_email', 'work_email', 'website', 'fax'
   ],
   'family': [
@@ -27,7 +27,7 @@ FIELD_CONFIG = {
   'work_address': [
     'company', 'work_address_1', 'work_address_2', 
     'work_city', 'work_state', 'work_postal_code', 
-    'work_country', 'work_phone'
+    'work_country', 'workx_phone'
   ]
 }
 
