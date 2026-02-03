@@ -10,24 +10,24 @@ FIELD_CONFIG = {
   'home_address': [
     'home_address_1', 'home_address_2', 
     'home_city', 'home_state', 'home_postal_code', 
-    'home_country', 'home_phone'
+    'home_country', 'home_phone', 'full_name'
   ],
   'contact_info': [
     'home_phone', 'mobile', 'workx_phone', 
-    'home_email', 'work_email', 'website', 'fax'
+    'home_email', 'work_email', 'website', 'fax', 'full_name', 'partner_email', 'partner_mobile'
   ],
   'family': [
     'spouse', 'partner', 'child_1', 'child_2', 
-    'child_3'
+    'child_3', 'full_name'
   ],
   'summary_data': [
     'summary', 'info', 'tags', 'type', 'person_id', 
-    'company_id', 'sequence', 'date_created', 'full_name_calc'
+    'company_id', 'sequence', 'date_created', 'full_name'
   ],
   'work_address': [
     'company', 'work_address_1', 'work_address_2', 
     'work_city', 'work_state', 'work_postal_code', 
-    'work_country', 'workx_phone'
+    'work_country', 'workx_phone', 'full_name'
   ]
 }
 

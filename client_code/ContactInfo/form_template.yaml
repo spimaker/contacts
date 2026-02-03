@@ -224,17 +224,36 @@ components:
       padding: ['1', '15', '1', '15']
     text: 'Website:'
   type: Label
-- layout_properties: {grid_position: 'DXNULV,QRYQSM'}
-  name: label_12_copy
-  properties:
-    spacing:
-      margin: ['1', null, '1', null]
-      padding: ['1', null, '1', null]
-  type: Label
 - data_bindings: []
   event_bindings: {}
-  layout_properties: {grid_position: 'ZTMBSO,QYSMHV'}
+  layout_properties: {grid_position: 'ZTMBSO,QYSMHV WYGLYM,KQHPIV'}
   name: website_box
+  properties:
+    margin: ['1', '15', '1', '15']
+  type: TextBox
+- layout_properties: {grid_position: 'ZTMBSO,QYSMHV HVQTKV,RMZUEC'}
+  name: label_22
+  properties:
+    spacing:
+      margin: ['1', null, null, null]
+      padding: ['1', '15', '1', '15']
+    text: Partner Email
+  type: Label
+- layout_properties: {grid_position: 'ZTMBSO,QYSMHV LTWKBO,TOOYBC'}
+  name: partner_email_box
+  properties:
+    margin: ['1', '15', '1', '15']
+  type: TextBox
+- layout_properties: {grid_position: 'ZTMBSO,QYSMHV SMGKYA,OWESNT'}
+  name: label_23
+  properties:
+    spacing:
+      margin: ['1', null, null, null]
+      padding: ['1', '15', '1', '15']
+    text: Partner Mobile
+  type: Label
+- layout_properties: {grid_position: 'ZTMBSO,QYSMHV ONNEDZ,UAIQWW'}
+  name: partner_mobile_box
   properties:
     margin: ['1', '15', '1', '15']
   type: TextBox
