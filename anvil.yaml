@@ -114,10 +114,10 @@ db_schema:
     - admin_ui: {order: 0.25, width: 200}
       name: full_name_calc
       type: string
-    - admin_ui: {order: 36, width: 200}
+    - admin_ui: {order: 8.48046875, width: 200}
       name: partner_email
       type: string
-    - admin_ui: {order: 37, width: 200}
+    - admin_ui: {order: 8.4765625, width: 200}
       name: partner_mobile
       type: string
     server: full

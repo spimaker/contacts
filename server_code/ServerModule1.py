@@ -42,11 +42,13 @@ def add_record(data_dict):
   )
   last_record = latest_rows[0] if len(latest_rows) > 0 else None
   next_seq = (last_record['sequence'] + 1) if last_record and last_record['sequence'] else 1000
+  next_person_id = (last_record['person_id'] + 5) if last_record and last_record['person_id'] else 5
 
   # 3. Create the row with the localized timestamp
   new_row = app_tables.contacts.add_row(
     date_created=now_pacific, # Now accurately Pacific Time
     sequence=next_seq,
+    person_id = next_person_id,
     type='Contact',
     **data_dict
   )
