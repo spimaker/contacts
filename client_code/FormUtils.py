@@ -28,6 +28,21 @@ FIELD_CONFIG = {
     'company', 'work_address_1', 'work_address_2', 
     'work_city', 'work_state', 'work_postal_code', 
     'work_country', 'workx_phone', 'full_name'
+  ],
+  'email': [
+    'first_name', 'last_name', 'full_name',
+    'summary',
+    'spouse', 'partner', 'child_1', 'child_2', 'child_3', 
+    'home_phone', 'mobile', 'partner_mobile', 'workx_phone',
+    'home_email', 'partner_email', 'work_email', 
+    'home_address_1', 'home_address_2', 
+    'home_city', 'home_state', 'home_postal_code', 
+    'home_country', 
+    'company',
+    'work_address_1', 'work_address_2', 
+    'work_city', 'work_state', 'work_postal_code', 
+    'work_country', 
+    'website', 'fax'
   ]
 }
 
