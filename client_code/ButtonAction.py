@@ -58,10 +58,12 @@ class ButtonAction:
 
     # We only update full_name if first_name or last_name are being changed
     if 'first_name' in changes or 'last_name' in changes:
-      # Pull from 'changes' first, fall back to the existing 'record' data if not changing both
-      f = changes.get('first_name', record['first_name'] if record else '').strip()
-      l = changes.get('last_name', record['last_name'] if record else '').strip()
-      changes['full_name'] = f"{f} {l}".strip()
+      # We use the helper to safely get the string from the DB if it's not in 'changes'
+      f = changes.get('first_name', form.handler._get_db_val(record, 'first_name'))
+      l = changes.get('last_name', form.handler._get_db_val(record, 'last_name'))
+    
+      # Now we join them and strip the final result
+      changes['full_name_calc'] = f"{f} {l}".strip()      
 
     # 2. Exit early if nothing changed
     if not changes and record:
