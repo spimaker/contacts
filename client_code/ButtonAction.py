@@ -64,6 +64,7 @@ class ButtonAction:
     
       # Now we join them and strip the final result
       changes['full_name_calc'] = f"{f} {l}".strip()      
+      changes['full_name'] = f"{f} {l}".strip()  
 
     # 2. Exit early if nothing changed
     if not changes and record:
